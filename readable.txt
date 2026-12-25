@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,ini
+tial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" con
+tent="#101827">
+<title>Infinite Realms — Prototype 0.1</title>
+<style>
+:root{--glass:rgba(9,17,31,.82);--line:rgba(173,208,255,.22);--cyan:#72e5ff
+;--gold:#ffd477;--muted:#a9bbd0}*{box-sizing:border-box}html,body{margin:0;
+width:100%;height:100%;overflow:hidden;background:#101827;color:#eef7ff;fon
+t-family:Inter,system-ui,Segoe UI,Arial,sans-serif}canvas{display:block}#ga
+me{position:fixed;inset:0}#hud{position:fixed;inset:0;pointer-events:none}.
+panel{background:var(--glass);border:1px solid var(--line);border-radius:14
+px;backdrop-filter:blur(12px);box-shadow:0 8px 32px #0005}.top{position:abs
+olute;top:12px;left:12px;padding:10px 13px;width:min(300px,calc(100vw - 24p
+x))}.brand{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:1
+5px}.sub{font-size:10px;color:var(--muted);letter-spacing:1.4px;margin-top:
+2px}.stat{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:
+11px}.bar{height:7px;background:#26364a;border-radius:20px;overflow:hidden;
+flex:1}.fill{height:100%;width:100%;border-radius:20px}.hp{background:linea
+r-gradient(90deg,#ff536d,#ff9b75)}.mp{background:linear-gradient(90deg,#3b9
+dff,#8ceaff)}.xp{background:linear-gradient(90deg,#a36cff,#ed9bff)}.right{p
+osition:absolute;right:12px;top:12px;padding:10px 13px;text-align:right;fon
+t-size:11px;color:var(--muted)}.right strong{color:#fff;font-size:14px}.hin
+t{position:absolute;top:120px;left:50%;transform:translateX(-50%);padding:8
+px 12px;font-size:11px;color:#d5e9ff;white-space:nowrap}.bottomleft{positio
+n:absolute;left:12px;bottom:14px;padding:9px 12px;font-size:11px;color:var(
+--muted)}.bottomleft b{color:#fff}.actions{position:absolute;right:14px;bot
+tom:18px;display:flex;gap:9px;align-items:end;pointer-events:auto}.action{w
+idth:58px;height:58px;border-radius:50%;border:1px solid #b8dfff66;backgrou
+nd:linear-gradient(145deg,#1a4263dd,#101a2ddd);color:white;font-weight:800;
+box-shadow:0 5px 18px #0007;touch-action:none}.action small{display:block;f
+ont-size:9px;color:#b6d5ee;font-weight:500}.action.primary{width:70px;heigh
+t:70px;border-color:#8ceaffaa;background:linear-gradient(145deg,#087fa4,#17
+2b54)}#joystick{position:absolute;left:22px;bottom:24px;width:116px;height:
+116px;border-radius:50%;background:#06132377;border:1px solid #a9d7ff55;poi
+nter-events:auto;touch-action:none}#stick{position:absolute;width:48px;heig
+ht:48px;left:33px;top:33px;border-radius:50%;background:#9edfff88;border:1p
+x solid #d5f4ff;box-shadow:0 3px 14px #0008}#menuBtn{position:absolute;righ
+t:12px;top:102px;pointer-events:auto;padding:9px 13px;color:#eaf7ff;backgro
+und:var(--glass);border:1px solid var(--line);border-radius:10px;font-weigh
+t:700}#panel{position:fixed;display:none;inset:5% 4%;max-width:900px;margin
+:auto;background:rgba(8,15,29,.96);border:1px solid #8dcfff55;border-radius
+:18px;z-index:5;padding:18px;overflow:auto;box-shadow:0 20px 80px #000b}#pa
+nel h2{margin:0 0 5px;color:var(--cyan);letter-spacing:1px}#panel p{color:v
+ar(--muted);font-size:13px}#close{float:right;background:#263b54;border:1px
+ solid #6e9cbe;color:white;border-radius:9px;padding:7px 12px}.tabs{display
+:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line
+);background:#17263a;color:#d9eaff;border-radius:9px;padding:8px 11px}.tab.
+active{background:#15506b;border-color:#74ddff}.grid{display:grid;grid-temp
+late-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}.skill{border:1px 
+solid #52718d66;background:linear-gradient(145deg,#17283e,#101b2d);padding:
+11px;border-radius:12px;min-height:108px}.skill strong{display:block;color:
+#fff;font-size:13px}.skill em{font-style:normal;color:var(--cyan);font-size
+:10px}.skill p{font-size:11px;line-height:1.35;margin:7px 0;color:#b7c9dc}.
+skill button{background:#1c6681;border:0;color:white;border-radius:7px;padd
+ing:6px 9px;font-size:10px}.skill button:disabled{background:#354456;color:
+#9ba9b8}.toast{position:absolute;left:50%;top:48%;transform:translate(-50%,
+-50%);background:#071322eF;border:1px solid #80dfff88;border-radius:14px;pa
+dding:13px 18px;text-align:center;display:none;min-width:210px}.toast b{col
+or:var(--gold)}#mobileNote{display:none}@media(max-width:650px){.top{width:
+220px}.right{top:12px}.hint{top:151px;font-size:10px}.bottomleft{display:no
+ne}.actions{right:10px;bottom:18px;gap:5px}.action{width:49px;height:49px;f
+ont-size:10px}.action.primary{width:61px;height:61px}#joystick{width:104px;
+height:104px;left:14px;bottom:20px}#stick{left:28px;top:28px}#menuBtn{top:1
+10px}.right{font-size:10px}}
+</style></head><body>
+<div id="game"></div><div id="hud">
+ <div class="panel top"><div class="brand">INFINITE REALMS</div><div class=
+"sub">A LIVING WORLD • PROTOTYPE 0.1</div><div class="stat">HP <div class
+="bar"><div id="hpbar" class="fill hp"></div></div><span id="hptext">100/10
+0</span></div><div class="stat">MP <div class="bar"><div id="mpbar" class="
+fill mp"></div></div><span id="mptext">100/100</span></div><div class="stat
+">XP <div class="bar"><div id="xpbar" class="fill xp" style="width:0%"></di
+v></div><span id="xptext">0/100</span></div></div>
+ <div class="panel right"><strong id="level">LEVEL 1</strong><br><span id="
+className">Unawakened</span><br><span id="coords">X: 0 · Z: 0</span></div>
+ <div class="panel hint" id="hint">Explore the wilds. Discover your first p
+ower.</div><button id="menuBtn">☰ CHARACTER / SKILLS</button>
+ <div class="panel bottomleft">WASD / arrows to move · <b>Space</b> to dod
+ge · <b>1–3</b> cast skills</div>
+ <div id="joystick"><div id="stick"></div></div><div class="actions"><butto
+n class="action" id="dodge">DODGE<small>SPACE</small></button><button class
+="action" id="bolt">ARC<small>1 · 10 MP</small></button><button class="act
+ion" id="heal">HEAL<small>2 · 25 MP</small></button><button class="action 
+primary" id="burst">NOVA<small>3 · 35 MP</small></button></div>
+ <div class="toast" id="toast"></div>
+</div>
+<div id="panel"><button id="close">CLOSE ✕</button><h2>CHARACTER & ABILIT
+IES</h2><p>Build your own path. Skills gain mastery through use; this proto
+type includes a starter set and a catalogue structure ready to expand.</p><
+div id="profile"></div><div class="tabs" id="tabs"></div><div class="grid" 
+id="skills"></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/th
+ree.module.js';
+const mount=document.getElementById('game');const scene=new THREE.Scene();s
+cene.background=new THREE.Color(0x8bb8ca);scene.fog=new THREE.Fog(0x8bb8ca,
+38,125);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,250);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelR
+atio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeigh
+t);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftSha
+dowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(ren
+derer.domElement);
+scene.add(new THREE.HemisphereLight(0xd9f4ff,0x38513e,2));const sun=new THR
+EE.DirectionalLight(0xffedcf,2.3);sun.position.set(-25,40,18);sun.castShado
+w=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r
+,metalness:m});const groundMat=mat(0x426c4c);const ground=new THREE.Mesh(ne
+w THREE.PlaneGeometry(240,240,80,80),groundMat);ground.rotation.x=-Math.PI/
+2;ground.receiveShadow=true;scene.add(ground);
+// Gentle rolling terrain vertices
+const pos=ground.geometry.attributes.position;for(let i=0;i<pos.count;i++){
+const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,Math.sin(x*.075)*.65+Math.cos(
+y*.09)*.55+Math.sin((x+y)*.035)*.6)}ground.geometry.computeVertexNormals();
+const trunk=mat(0x59402e),leafMats=[mat(0x1f593e),mat(0x286847),mat(0x39744
+b)],rockMat=mat(0x667d83),crystalMat=new THREE.MeshStandardMaterial({color:
+0x5bdfff,emissive:0x126c9c,emissiveIntensity:1.1,roughness:.25});
+function tree(x,z,s=1){let g=new THREE.Group();let t=new THREE.Mesh(new THR
+EE.CylinderGeometry(.16*s,.25*s,2.1*s,7),trunk);t.position.y=1*s;t.castShad
+ow=true;g.add(t);for(let j=0;j<3;j++){let c=new THREE.Mesh(new THREE.Icosah
+edronGeometry((1.15-j*.12)*s,1),leafMats[(Math.random()*3)|0]);c.position.s
+et(0,(2.1+j*.55)*s,0);c.castShadow=true;g.add(c)}g.position.set(x,0,z);scen
+e.add(g)}
+for(let i=0;i<125;i++){let a=Math.random()*Math.PI*2,r=12+Math.random()*90,
+x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x,z)<13)continue;tree(x,z,.65
++Math.random()*.75)}
+for(let i=0;i<55;i++){let a=Math.random()*Math.PI*2,r=8+Math.random()*85,x=
+Math.cos(a)*r,z=Math.sin(a)*r;let rock=new THREE.Mesh(new THREE.Dodecahedro
+nGeometry(.35+Math.random()*.8,0),rockMat);rock.position.set(x,.25,z);rock.
+rotation.set(Math.random(),Math.random(),Math.random());rock.castShadow=tru
+e;scene.add(rock)}
+// Ancient ruin landmark
+const ruin=new THREE.Group();for(let i=0;i<7;i++){let p=new THREE.Mesh(new 
+THREE.CylinderGeometry(.65,.8,6,8),mat(0x778b91));p.position.set(Math.cos(i
+*Math.PI*2/7)*5,3,Math.sin(i*Math.PI*2/7)*5);p.castShadow=true;ruin.add(p)}
+let ring=new THREE.Mesh(new THREE.TorusGeometry(4.8,.22,10,64),new THREE.Me
+shStandardMaterial({color:0x70dfff,emissive:0x1877a0,emissiveIntensity:1.6}
+));ring.rotation.x=Math.PI/2;ring.position.y=5.5;ruin.add(ring);ruin.positi
+on.set(28,0,-28);scene.add(ruin);
+// Player stylized adventurer
+const player=new THREE.Group();const bodyMat=mat(0x263c70),skin=mat(0xf0c7a
+0),capeMat=mat(0x8b315c),goldMat=mat(0xd9b66b,.4,.4);const torso=new THREE.
+Mesh(new THREE.CapsuleGeometry(.48,.85,4,8),bodyMat);torso.position.y=1.35;
+torso.castShadow=true;player.add(torso);const head=new THREE.Mesh(new THREE
+.SphereGeometry(.34,16,12),skin);head.position.y=2.18;head.castShadow=true;
+player.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.36,12,
+8,0,Math.PI*2,0,Math.PI*.55),mat(0x20202b));hair.position.y=2.28;player.add
+(hair);const cape=new THREE.Mesh(new THREE.ConeGeometry(.55,1.3,8),capeMat)
+;cape.position.set(0,1.2,.48);cape.rotation.x=-.15;player.add(cape);const b
+elt=new THREE.Mesh(new THREE.TorusGeometry(.42,.055,6,20),goldMat);belt.rot
+ation.x=Math.PI/2;belt.position.y=1.05;player.add(belt);player.position.set
+(0,0,0);scene.add(player);
+// Player glow circle
+const circle=new THREE.Mesh(new THREE.RingGeometry(.62,.72,40),new THREE.Me
+shBasicMaterial({color:0x7eeaff,side:THREE.DoubleSide}));circle.rotation.x=
+-Math.PI/2;circle.position.y=.04;player.add(circle);
+// Enemy slimes
+const enemies=[];const slimeMat= new THREE.MeshStandardMaterial({color:0x70
+d68e,roughness:.35,emissive:0x124d26,emissiveIntensity:.35});function spawn
+Slime(x,z){const g=new THREE.Group();let s=new THREE.Mesh(new THREE.SphereG
+eometry(.72,16,12),slimeMat);s.scale.y=.72;s.position.y=.55;s.castShadow=tr
+ue;g.add(s);let eyeMat=mat(0x102c35);for(let dx of [-.22,.22]){let e=new TH
+REE.Mesh(new THREE.SphereGeometry(.07,8,8),eyeMat);e.position.set(dx,.67,.5
+9);g.add(e)}g.position.set(x,0,z);scene.add(g);enemies.push({g,hp:45,max:45
+,alive:true,hit:0})}
+for(let i=0;i<11;i++){let a=Math.random()*Math.PI*2,r=12+Math.random()*43;s
+pawnSlime(Math.cos(a)*r,Math.sin(a)*r)}
+const particles=[];function burstParticles(point,color,count=18,size=.13){f
+or(let i=0;i<count;i++){let m=new THREE.Mesh(new THREE.SphereGeometry(size*
+(.5+Math.random()),6,6),new THREE.MeshBasicMaterial({color,transparent:true
+,opacity:1}));m.position.copy(point);scene.add(m);particles.push({m,v:new T
+HREE.Vector3((Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5),lif
+e:.7+Math.random()*.5})}}
+const state={hp:100,maxHp:100,mp:100,maxMp:100,xp:0,level:1,damage:18,maste
+ry:{'Arcane Bolt':0,'Mending Light':0,'Aether Nova':0,'Ember Dart':0,'Frost
+ Needle':0,'Wind Step':0},unlocked:new Set(['Arcane Bolt','Mending Light','
+Aether Nova','Ember Dart','Frost Needle','Wind Step']),active:'Arcane Bolt'
+,coins:0};
+const catalogue=[
+['Elemental','Ember Dart','Fire','A quick projectile of concentrated flame.
+','starter'],['Elemental','Frost Needle','Ice','A focused shard of freezing
+ energy.','starter'],['Elemental','Gale Cutter','Wind','A crescent of compr
+essed air.','locked'],['Elemental','Stone Guard','Earth','Raise a brief pro
+tective stone shell.','locked'],['Elemental','Thunder Arc','Lightning','Cha
+in a spark to a nearby target.','locked'],['Elemental','Tidal Pulse','Water
+','A short-range wave that pushes foes.','locked'],['Arcane','Arcane Bolt',
+'Arcane','A reliable bolt of raw aether.','starter'],['Arcane','Aether Nova
+','Arcane','Release a burst around yourself.','starter'],['Arcane','Mending
+ Light','Life','Restore a portion of your health.','starter'],['Arcane','Bl
+ink','Space','A short spatial displacement.','locked'],['Arcane','Mana Siph
+on','Arcane','Recover mana from a marked target.','locked'],['Shadow','Umbr
+al Step','Shadow','Slip through a short patch of shadow.','locked'],['Shado
+w','Night Bind','Shadow','Briefly root a nearby enemy.','locked'],['Nature'
+,'Vine Snare','Nature','Roots reach up to slow a foe.','locked'],['Nature',
+'Spirit Companion','Spirit','Call a small helper spirit.','locked'],['Comba
+t','Blade Focus','Weapon','Improve your next close-range strike.','locked']
+,['Combat','Iron Skin','Body','Temporarily reduce incoming damage.','locked
+'],['Summoning','Wisp Familiar','Summon','Summon a floating light companion
+.','locked'],['Summoning','Stone Golem','Summon','Call a sturdy guardian.',
+'locked'],['Mystic','Aether Sense','Perception','Reveal nearby points of in
+terest.','locked'],['Mystic','Skill Analysis','Knowledge','Study a creature
+ to learn its traits.','locked'],['Mystic','Resonance','Fusion','Enhance a 
+compatible spell combination.','locked']
+];
+const categories=['All','Elemental','Arcane','Shadow','Nature','Combat','Su
+mmoning','Mystic'];let selectedCat='All';
+function ui(){let hp=state.hp/state.maxHp*100,mp=state.mp/state.maxMp*100,x
+p=state.xp/100*100;document.getElementById('hpbar').style.width=hp+'%';docu
+ment.getElementById('mpbar').style.width=mp+'%';document.getElementById('xp
+bar').style.width=xp+'%';document.getElementById('hptext').textContent=Math
+.ceil(state.hp)+'/'+state.maxHp;document.getElementById('mptext').textConte
+nt=Math.ceil(state.mp)+'/'+state.maxMp;document.getElementById('xptext').te
+xtContent=state.xp+'/100';document.getElementById('level').textContent='LEV
+EL '+state.level;document.getElementById('className').textContent=state.lev
+el<3?'Unawakened Adventurer':state.active+' Adept';document.getElementById(
+'coords').textContent=`X: ${player.position.x.toFixed(0)} · Z: ${player.po
+sition.z.toFixed(0)}`}
+function toast(title,msg){let el=document.getElementById('toast');el.innerH
+TML=`<b>${title}</b><div style="font-size:12px;margin-top:5px">${msg}</div>
+`;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.
+style.display='none',1900)}
+function openPanel(){document.getElementById('panel').style.display='block'
+;renderPanel()}function renderPanel(){document.getElementById('profile').in
+nerHTML=`<div style="display:flex;gap:18px;flex-wrap:wrap;color:#c4d7e9;fon
+t-size:12px;margin:12px 0"><span>Level <b>${state.level}</b></span><span>XP
+ <b>${state.xp}/100</b></span><span>Known skills <b>${state.unlocked.size}<
+/b></span><span>Coins <b>${state.coins}</b></span><span>Skill points <b>${M
+ath.max(0,state.level-1)}</b></span></div>`;document.getElementById('tabs')
+.innerHTML=categories.map(c=>`<button class="tab ${selectedCat===c?'active'
+:''}" data-cat="${c}">${c}</button>`).join('');document.querySelectorAll('[
+data-cat]').forEach(b=>b.onclick=()=>{selectedCat=b.dataset.cat;renderPanel
+()});let list=catalogue.filter(s=>selectedCat==='All'||s[0]===selectedCat);
+document.getElementById('skills').innerHTML=list.map(s=>{let owned=state.un
+locked.has(s[1]),cost=s[4]==='starter'?0:1;return `<div class="skill"><stro
+ng>${s[1]}</strong><em>${s[0]} · ${s[2]} ${owned?'· UNLOCKED':'· DISCOVE
+RABLE'}</em><p>${s[3]} ${owned?`Mastery: ${state.mastery[s[1]]||0}%`:'Unloc
+k by reaching level 2 (prototype rule).'}</p><button data-skill="${s[1]}" $
+{!owned?'disabled':''}>${owned?'Equip / Cast':'Locked'}</button></div>`}).j
+oin('');document.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>
+{state.active=b.dataset.skill;toast('Ability selected',state.active);render
+Panel();ui()})}
+document.getElementById('menuBtn').onclick=openPanel;document.getElementByI
+d('close').onclick=()=>document.getElementById('panel').style.display='none
+';
+// Movement, camera, touch joystick
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true
+;if(['1','2','3'].includes(e.key))cast(+e.key);if(e.key===' '){e.preventDef
+ault();dodge()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=fal
+se);
+let joy={x:0,y:0,active:false};const joyEl=document.getElementById('joystic
+k'),stick=document.getElementById('stick');function joyMove(e){let r=joyEl.
+getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.client
+X-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=37;if(len>max){dx=dx/len*max
+;dy=dy/len*max}joy.x=dx/max;joy.y=dy/max;stick.style.transform=`translate($
+{dx}px,${dy}px)`}joyEl.addEventListener('pointerdown',e=>{joy.active=true;j
+oyEl.setPointerCapture(e.pointerId);joyMove(e)});joyEl.addEventListener('po
+intermove',e=>{if(joy.active)joyMove(e)});function joyEnd(){joy.active=fals
+e;joy.x=joy.y=0;stick.style.transform=''}joyEl.addEventListener('pointerup'
+,joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+let lastDodge=0;function dodge(){let now=performance.now();if(now-lastDodge
+<900)return;lastDodge=now;player.userData.dodge=.22;burstParticles(player.p
+osition.clone().add(new THREE.Vector3(0,1,0)),0x7deaff,10,.07)}
+function damageEnemy(e,dmg){if(!e.alive)return;e.hp-=dmg;e.hit=.18;burstPar
+ticles(e.g.position.clone().add(new THREE.Vector3(0,1,0)),0xffb66d,7,.08);i
+f(e.hp<=0){e.alive=false;scene.remove(e.g);state.xp+=35;state.coins+=4;if(s
+tate.xp>=100){state.xp-=100;state.level++;state.maxHp+=10;state.maxMp+=8;st
+ate.hp=state.maxHp;state.mp=state.maxMp;toast('LEVEL UP!',`You reached leve
+l ${state.level}. New paths are opening.`)}else toast('Creature defeated','
++35 XP · +4 coins');ui()}}
+function nearestEnemy(range=9){let best=null,bd=range;for(let e of enemies)
+if(e.alive){let d=e.g.position.distanceTo(player.position);if(d<bd){bd=d;be
+st=e}}return best}
+function projectile(target,color=0x67dfff,damage=18){let start=player.posit
+ion.clone().add(new THREE.Vector3(0,1.6,0)),end=target.g.position.clone().a
+dd(new THREE.Vector3(0,.7,0));let orb=new THREE.Mesh(new THREE.SphereGeomet
+ry(.18,12,10),new THREE.MeshBasicMaterial({color}));orb.position.copy(start
+);scene.add(orb);let line=end.clone().sub(start);let duration=.28;let elaps
+ed=0;let fn=dt=>{elapsed+=dt;orb.position.copy(start).addScaledVector(line,
+Math.min(1,elapsed/duration));if(elapsed>=duration){scene.remove(orb);damag
+eEnemy(target,damage);return true}return false};shots.push(fn)}const shots=
+[];
+function cast(n){let name=n===1?'Arcane Bolt':n===2?'Mending Light':'Aether
+ Nova';if(!state.unlocked.has(name))return;if(n===2){if(state.mp<25){toast(
+'Not enough mana','Wait for mana to recover.');return}state.mp-=25;state.hp
+=Math.min(state.maxHp,state.hp+34);state.mastery[name]=Math.min(100,(state.
+mastery[name]||0)+5);burstParticles(player.position.clone().add(new THREE.V
+ector3(0,1,0)),0x75f4b0,22,.1);toast('Mending Light','Health restored.');ui
+();return}let cost=n===1?10:35;if(state.mp<cost){toast('Not enough mana','W
+ait for mana to recover.');return}state.mp-=cost;if(n===1){let e=nearestEne
+my(16);if(e)projectile(e,0x65dfff,20+state.level*2);else toast('Arcane Bolt
+','No creature in range.');state.mastery[name]=(state.mastery[name]||0)+3}e
+lse{let count=0;for(let e of enemies)if(e.alive&&e.g.position.distanceTo(pl
+ayer.position)<6){damageEnemy(e,32+state.level*3);count++}burstParticles(pl
+ayer.position.clone().add(new THREE.Vector3(0,1,0)),0xb68aff,45,.12);toast(
+'Aether Nova',`${count} nearby creature(s) struck.`);state.mastery[name]=(s
+tate.mastery[name]||0)+4}ui()}
+document.getElementById('bolt').onclick=()=>cast(1);document.getElementById
+('heal').onclick=()=>cast(2);document.getElementById('burst').onclick=()=>c
+ast(3);document.getElementById('dodge').onclick=dodge;
+// Update loop
+const clock=new THREE.Clock();let elapsedWorld=0;function animate(){request
+AnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);elapsedWorld+
+=dt;let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x
+,iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let v=new
+ THREE.Vector3(ix,0,iz);if(v.length()>1)v.normalize();let speed=8;if(player
+.userData.dodge>0){speed=18;player.userData.dodge-=dt}player.position.addSc
+aledVector(v,speed*dt);player.position.x=THREE.MathUtils.clamp(player.posit
+ion.x,-105,105);player.position.z=THREE.MathUtils.clamp(player.position.z,-
+105,105);if(v.lengthSq()>.01)player.rotation.y=Math.atan2(v.x,v.z);
+// Camera follows behind character
+let desired=new THREE.Vector3(player.position.x,player.position.y+5.2,playe
+r.position.z+8.5);camera.position.lerp(desired,.09);camera.lookAt(player.po
+sition.x,player.position.y+1.25,player.position.z);
+for(let e of enemies)if(e.alive){let d=e.g.position.distanceTo(player.posit
+ion);if(d<13){let dir=player.position.clone().sub(e.g.position);dir.y=0;dir
+.normalize();e.g.position.addScaledVector(dir,dt*(d>1.5?1.8:0));if(d<1.65&&
+Math.random()<dt*.55){state.hp=Math.max(0,state.hp-5);ui();if(state.hp<=0){
+state.hp=state.maxHp;player.position.set(0,0,0);toast('You were rescued','Y
+ou awaken at the starting shrine.')}}}e.g.position.y=Math.sin(elapsedWorld*
+3+e.g.position.x)*.08;if(e.hit>0){e.hit-=dt;e.g.scale.setScalar(1.12)}else 
+e.g.scale.lerp(new THREE.Vector3(1,1,1),.2)}
+for(let i=shots.length-1;i>=0;i--)if(shots[i](dt))shots.splice(i,1);for(let
+ i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.m.position.
+addScaledVector(p.v,dt);p.v.y-=5*dt;p.m.material.opacity=Math.max(0,p.life)
+;if(p.life<=0){scene.remove(p.m);p.m.geometry.dispose();p.m.material.dispos
+e();particles.splice(i,1)}}state.mp=Math.min(state.maxMp,state.mp+dt*4);if(
+Math.floor(elapsedWorld*2)!==Math.floor((elapsedWorld-dt)*2))ui();document.
+getElementById('coords').textContent=`X: ${player.position.x.toFixed(0)} ·
+ Z: ${player.position.z.toFixed(0)}`;renderer.render(scene,camera)}animate(
+);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.
+updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ui();toast('Welcome, adventurer','Explore the forest and test your first sp
+ells.');
+</script></body></html>
