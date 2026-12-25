@@ -1,25 +1,33 @@
-INFINITE REALMS — Prototype 0.1
-
-CONTENTS
-- index.html: playable 3D browser prototype.
+INFINITE REALMS — Aether Wilds
 
 RUN LOCALLY
-This project loads Three.js from jsDelivr, so an internet connection is required.
-Because it uses JavaScript modules, serve it from a local web server rather than opening the file directly.
+The game is a browser-based, single-file Three.js project. It loads Three.js
+from jsDelivr, so an internet connection is required.
 
-GITHUB CODESPACES / GITHUB PAGES
-1. Upload index.html to the root of your repository.
-2. For Codespaces, open the project folder in the terminal and run:
-   python3 -m http.server 8000
-3. Open the Ports tab, make port 8000 public if needed, then open the forwarded URL.
-4. For GitHub Pages, go to repository Settings > Pages, choose Deploy from a branch, select main and / (root), then Save.
+1. Run `python3 -m http.server 8000` from this folder.
+2. Open http://localhost:8000 in a modern browser.
+3. Use the Character / Skills button to open the Realm Codex.
 
 CONTROLS
-Desktop: WASD / arrow keys to move; Space to dodge; 1 Arcane Bolt, 2 Mending Light, 3 Aether Nova; Character / Skills opens the catalogue.
-Mobile: left virtual joystick to move; buttons on the right to dodge and cast; Character / Skills opens the catalogue.
+Desktop: WASD / arrows move; Shift runs; Space dodges; J attacks; 1–3 cast
+equipped skills; E starts a nearby trial.
+Mobile: use the left joystick and action buttons. Walk to a trial site and
+tap Begin Trial.
 
-PROTOTYPE NOTES
-- This is an early playable foundation, not the complete planned MMORPG.
-- It currently has a small procedural forest, simple third-person player, slime enemies, basic combat, XP/levels, mana regeneration, a starter skill catalogue and a locked-skill UI.
-- The catalogue is intentionally data-driven so it can be expanded with hundreds of abilities, skill trees, mutations, crafting, quests, saving and multiplayer later.
-- Multiplayer, persistent saves, full 3D character models/animations, sound, quest systems and the full 200+ skill library are not implemented yet.
+PHASE 4 PROGRESSION
+- Discover and evolve 55+ affinities, with twelve awakening rarities, hidden
+  discoveries, affinity combinations and mastery-evolved skills.
+- Fight at trial sites to unlock their affinity rewards; defeat rank examiners
+  to advance through F to Transcendent Hunter.
+- Complete rank guild contracts, allocate attributes, learn build nodes, and
+  review skills, mastery, titles, achievements and awakening history in the
+  Codex.
+- Skills have active gameplay effects, cooldowns, mana costs and mastery.
+  Affinity passives activate at C rank and grow through use.
+- Progress autosaves to this browser's local storage under
+  `infiniteRealms.phase3`. Versioned loading validates and migrates older
+  Phase 3 saves while keeping the existing save key.
+
+The project has no build step or external asset downloads beyond the Three.js
+module. To start fresh, clear the `infiniteRealms.phase3` entry in browser
+local storage.

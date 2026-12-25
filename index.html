@@ -15,11 +15,12 @@
     .actions{position:absolute;right:14px;bottom:18px;display:flex;gap:9px;align-items:end;pointer-events:auto}.action{width:58px;height:58px;border-radius:50%;border:1px solid #b8dfff66;background:linear-gradient(145deg,#1a4263dd,#101a2ddd);color:white;font-weight:800;box-shadow:0 5px 18px #0007;touch-action:none}.action small{display:block;font-size:9px;color:#b6d5ee;font-weight:500}.action.primary{width:70px;height:70px;border-color:#8ceaffaa;background:linear-gradient(145deg,#087fa4,#172b54)}
     #joystick{position:absolute;left:22px;bottom:24px;width:116px;height:116px;border-radius:50%;background:#06132377;border:1px solid #a9d7ff55;pointer-events:auto;touch-action:none}#stick{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#9edfff88;border:1px solid #d5f4ff;box-shadow:0 3px 14px #0008}
     #menuBtn{position:absolute;right:12px;top:102px;pointer-events:auto;padding:9px 13px;color:#eaf7ff;background:var(--glass);border:1px solid var(--line);border-radius:10px;font-weight:700}
+    #trialInteract{display:none;position:absolute;top:160px;left:50%;transform:translateX(-50%);pointer-events:auto;padding:9px 13px;background:#a54732;border:1px solid #ffc27b;color:#fff;font-weight:800;border-radius:6px;touch-action:manipulation}
     #panel{position:fixed;display:none;inset:3% 3%;max-width:1040px;margin:auto;background:rgba(8,15,29,.97);border:1px solid #8dcfff55;border-radius:12px;z-index:5;padding:16px;overflow:auto;box-shadow:0 20px 80px #000b;pointer-events:auto}#panel h2{margin:0 0 5px;color:var(--cyan);letter-spacing:1px}#panel p{color:var(--muted);font-size:13px}#close{float:right;background:#263b54;border:1px solid #6e9cbe;color:white;border-radius:7px;padding:7px 12px}
     .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:#17263a;color:#d9eaff;border-radius:9px;padding:8px 11px}.tab.active{background:#15506b;border-color:#74ddff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}.skill{border:1px solid #52718d66;background:linear-gradient(145deg,#17283e,#101b2d);padding:11px;border-radius:12px;min-height:108px}.skill strong{display:block;color:#fff;font-size:13px}.skill em{font-style:normal;color:var(--cyan);font-size:10px}.skill p{font-size:11px;line-height:1.35;margin:7px 0;color:#b7c9dc}.skill button{background:#1c6681;border:0;color:white;border-radius:7px;padding:6px 9px;font-size:10px}.skill button:disabled{background:#354456;color:#9ba9b8}
     .toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#071322ef;border:1px solid #80dfff88;border-radius:14px;padding:13px 18px;text-align:center;display:none;min-width:210px}.toast b{color:var(--gold)}
     .progress-summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;color:#d4e4f2;font-size:12px}.progress-summary span,.progress-box{border:1px solid #52718d66;background:#101d2d;padding:8px 10px;border-radius:7px}.progress-box{margin:8px 0;color:#c5d6e5;font-size:12px}.progress-box strong{color:var(--gold)}.filter-row{display:flex;gap:6px;overflow-x:auto;padding:3px 0}.tab{white-space:nowrap;touch-action:manipulation}.skill button{margin:2px 3px 0 0;touch-action:manipulation}.rankbar{height:5px;background:#26364a;margin-top:6px;border-radius:5px;overflow:hidden}.rankbar i{display:block;height:100%;background:#7de3ff}.locked-note{color:#ffcb78!important}
-    @media(max-width:650px){.top{width:220px}.right{top:12px}.hint{top:151px;font-size:10px}.bottomleft{display:none}.actions{right:10px;bottom:18px;width:156px;flex-wrap:wrap;justify-content:flex-end;gap:5px}.action{width:49px;height:49px;font-size:10px}.action.primary{width:61px;height:61px}#joystick{width:104px;height:104px;left:14px;bottom:20px}#stick{left:28px;top:28px}#menuBtn{top:110px}.right{font-size:10px}#panel{inset:2% 2%;padding:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.skill{padding:9px}}
+    @media(max-width:650px){.top{width:220px}.right{top:12px}.hint{top:151px;font-size:10px}.bottomleft{display:none}.actions{right:10px;bottom:18px;width:156px;flex-wrap:wrap;justify-content:flex-end;gap:5px}.action{width:49px;height:49px;font-size:10px}.action.primary{width:61px;height:61px}#joystick{width:104px;height:104px;left:14px;bottom:20px}#stick{left:28px;top:28px}#menuBtn{top:110px}#trialInteract{top:185px}.right{font-size:10px}#panel{inset:2% 2%;padding:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.skill{padding:9px}}
   </style>
 </head>
 <body>
@@ -33,6 +34,7 @@
     </div>
     <div class="panel right"><strong id="level">LEVEL 1</strong><br><span id="className">Unawakened</span><br><span id="coords">X: 0 · Z: 0</span></div>
     <div class="panel hint" id="hint">Explore the wilds. Discover your first power.</div>
+    <button id="trialInteract" type="button">Begin Trial</button>
     <button id="menuBtn">☰ CHARACTER / SKILLS</button>
     <div class="panel bottomleft">WASD / arrows to move · <b>Space</b> dodge · <b>1–3</b> cast · <b>J</b> melee</div>
     <div id="joystick"><div id="stick"></div></div>
@@ -382,6 +384,16 @@
     makeLandmark('Aether Vault',72,-138,'dungeon');
     makeLandmark('Forgotten Cache',-32,-126,'chest');
     landmarkLocations.push({name:'Whisperfall Lake',position:lake.position,found:false});
+    const trialSites=[
+      {id:'fire-temple',name:'Fire Temple',x:27,z:-34,kind:'temple',level:3,affinities:['Fire','Dragon'],rarity:'Rare',color:0xff704a},
+      {id:'frozen-abyss',name:'Frozen Abyss',x:104,z:64,kind:'cave',level:5,affinities:['Ice','Water'],rarity:'Epic',color:0x8beaff},
+      {id:'shadow-realm',name:'Shadow Realm',x:-112,z:94,kind:'dungeon',level:8,affinities:['Shadow','Death'],rarity:'Legendary',color:0x9878df},
+      {id:'heavenly-tower',name:'Heavenly Tower',x:135,z:-18,kind:'keep',level:10,affinities:['Heavenly','Light'],rarity:'Mythical',color:0xffe79a},
+      {id:'dragon-sanctuary',name:'Dragon Sanctuary',x:88,z:-128,kind:'temple',level:12,affinities:['Dragon','Fire'],rarity:'Ancient',color:0xffa34a},
+      {id:'time-dungeon',name:'Time Dungeon',x:-12,z:-135,kind:'dungeon',level:15,affinities:['Time','Space'],rarity:'Divine',color:0xf5c874},
+      {id:'void-dimension',name:'Void Dimension',x:-104,z:-96,kind:'cave',level:18,affinities:['Void','Infinity'],rarity:'Origin',color:0xb18cff}
+    ];
+    for(const site of trialSites){const landmark=makeLandmark(site.name,site.x,site.z,site.kind);site.position=landmark.position}
 
     // Detailed anime-inspired humanoid
     const player=new THREE.Group();
@@ -458,14 +470,14 @@
       g.userData={body,belly,phase:Math.random()*6};
       g.position.set(x,terrainHeight(x,z),z);scene.add(g);
       if(enemies.length>=24){const deadIndex=enemies.findIndex(enemy=>!enemy.alive);if(deadIndex>=0)enemies.splice(deadIndex,1)}
-      enemies.push({g,hp:45,max:45,alive:true,hit:0,variant:variant%3,effects:{},statusClock:0});
+      enemies.push({g,hp:45,max:45,alive:true,hit:0,variant:variant%3,affinity:['Nature','Water','Shadow'][variant%3],effects:{},statusClock:0});
     }
     for(let i=0;i<11;i++){
       const a=Math.random()*Math.PI*2,r=12+Math.random()*43;
       spawnSlime(Math.cos(a)*r,Math.sin(a)*r,i%3);
     }
 
-    const particles=[];
+    const particles=[],summons=[];
     function burstParticles(point,color,count=18,size=.13){
       const particleLimit=innerWidth<700?90:220;
       for(let i=0;i<count&&particles.length<particleLimit;i++){
@@ -477,17 +489,24 @@
 
     const rankNames=['F','E','D','C','B','A','S','SS','SSS','EX','Mythical','Divine','Transcendent'];
     const rankXp=[0,20,50,95,155,240,360,520,740,1020,1380,1840,2400];
+    const hunterRanks=['F','E','D','C','B','A','S','SS','SSS','EX','Mythical','Divine','Transcendent'];
+    const rarityNames=['Common','Uncommon','Rare','Epic','Legendary','Mythical','Ancient','Divine','Heavenly','Transcendent','Primordial','Origin'];
+    const rarityWeights=[.50,.24,.13,.07,.035,.015,.006,.0025,.001,.00035,.0001,.00005];
+    const affinityRarityGate={Wood:'Uncommon',Plant:'Uncommon',Beast:'Uncommon',Crystal:'Uncommon',Sound:'Uncommon',Space:'Rare',Time:'Rare',Gravity:'Rare',Dimension:'Rare',Blood:'Rare',Soul:'Rare',Death:'Rare',Necromancy:'Ancient',Dragon:'Mythical',Demon:'Epic',Cosmic:'Epic',Reality:'Epic',Chaos:'Primordial',Creation:'Epic',Destruction:'Epic',Holy:'Legendary',Divine:'Divine',Heavenly:'Heavenly',Celestial:'Transcendent',Fate:'Mythical',Origin:'Origin',Infinity:'Origin'};
     const magicGroups={
       'Elemental':['Fire','Water','Ice','Lightning','Wind','Earth','Lava','Metal','Sand','Crystal','Magma','Smoke','Steam','Storm','Sound','Light'],
-      'Nature & Life':['Wood','Nature','Plant','Flower','Vine','Poison','Beast','Animal','Insect','Blood','Life','Spirit','Healing','Regeneration','Purification'],
-      'Darkness':['Dark','Shadow','Death','Soul','Curse','Void','Nightmare','Necromancy','Phantom','Corruption','Fear','Abyss'],
-      'Cosmic & Dimensional':['Space','Time','Gravity','Dimension','Portal','Reality','Cosmic','Star','Moon','Sun','Galaxy','Black Hole','Spatial Distortion','Temporal Distortion'],
-      'Divine & Heavenly':['Holy','Heavenly','Divine','Celestial','Angel','Sacred Flame','Divine Protection','Judgment','Blessing','Miracle','Radiance'],
-      'Defensive & Protective':['Barrier','Shield','Armor','Reflection','Counter','Absorption','Fortress','Anti-Magic','Resistance','Sanctuary','Aegis'],
-      'Arcane & Mystical':['Arcane','Rune','Enchantment','Illusion','Magic Circles','Summoning','Telekinesis','Mana Manipulation','Sealing','Alchemy','Transformation','Duplication'],
-      'Special & Rare':['Chaos','Order','Creation','Destruction','Fate','Destiny','Probability','Mirror','Copy','Adaptation','Evolution','Infinity','Origin','Absolute Zero']
+      'Nature & Life':['Wood','Nature','Plant','Flower','Vine','Poison','Beast','Animal','Insect','Blood','Life','Spirit','Healing','Regeneration','Purification','Soul'],
+      'Darkness':['Dark','Shadow','Death','Soul','Curse','Void','Nightmare','Necromancy','Phantom','Corruption','Fear','Abyss','Demon'],
+      'Cosmic & Dimensional':['Space','Time','Gravity','Dimension','Portal','Reality','Cosmic','Star','Moon','Sun','Galaxy','Black Hole','Spatial Distortion','Temporal Distortion','Fate','Origin','Infinity'],
+      'Divine & Heavenly':['Holy','Heavenly','Divine','Celestial','Angel','Sacred Flame','Divine Protection','Judgment','Blessing','Miracle','Radiance','Dragon'],
+      'Defensive & Protective':['Barrier','Shield','Armor','Reflection','Counter','Absorption','Fortress','Anti-Magic','Resistance','Sanctuary','Aegis','Defence'],
+      'Arcane & Mystical':['Arcane','Rune','Enchantment','Illusion','Magic Circles','Summoning','Telekinesis','Mana Manipulation','Sealing','Alchemy','Transformation','Duplication','Psychic','Mind','Dream'],
+      'Special & Rare':['Chaos','Order','Creation','Destruction','Fate','Destiny','Probability','Mirror','Copy','Adaptation','Evolution','Infinity','Origin','Absolute Zero'],
     };
-    const elements=Object.entries(magicGroups).flatMap(([group,names])=>names.map(name=>({group,name})));
+    const phase4Affinities=['Fire','Ice','Water','Wind','Lightning','Earth','Metal','Wood','Nature','Plant','Poison','Beast','Light','Dark','Shadow','Void','Space','Time','Gravity','Dimension','Arcane','Rune','Blood','Soul','Spirit','Death','Necromancy','Chaos','Order','Holy','Divine','Heavenly','Celestial','Dragon','Demon','Star','Moon','Sun','Crystal','Sound','Illusion','Psychic','Mind','Dream','Curse','Barrier','Healing','Defence','Summoning','Creation','Destruction','Cosmic','Reality','Fate','Origin','Infinity'];
+    const affinityGroup=name=>Object.keys(magicGroups).find(group=>magicGroups[group].includes(name))||'Special & Rare';
+    for(const name of phase4Affinities)if(!Object.values(magicGroups).some(names=>names.includes(name)))magicGroups[affinityGroup(name)].push(name);
+    const elements=Object.entries(magicGroups).flatMap(([group,names])=>names.map(name=>({group,name}))).filter((element,index,list)=>list.findIndex(item=>item.name===element.name)===index);
     const spellRoles=[
       ['bolt','Lance','Ranged strike','Launch a focused projectile at the nearest enemy.',8,10,16],
       ['burst','Rupture','Area strike','Damage enemies in a close-radius burst.',18,18,22],
@@ -496,41 +515,106 @@
       ['control','Bind','Control','Apply a type-specific control effect to a target.',12,16,12],
       ['chain','Convergence','Chain strike','Strike a target and nearby enemies.',22,24,17],
       ['heal','Renewal','Recovery','Restore health and remove one negative status.',16,20,0],
+      ['summon','Familiar','Summoning','Call an affinity-shaped familiar that attacks nearby foes.',26,30,12],
       ['ultimate','Dominion','Ultimate','Unleash a large, high-impact area effect.',35,42,38],
       ['passive','Resonance','Passive','Strengthen affinity mastery and mana recovery while awakened.',0,0,0]
     ];
     const spellCatalog=[];
     const aspectWords={Fire:'Flame',Water:'Tide',Ice:'Frost',Lightning:'Thunder',Wind:'Gale',Earth:'Stone',Shadow:'Umbral',Space:'Spatial',Time:'Temporal',Nature:'Verdant',Holy:'Sacred','Black Hole':'Singularity','Absolute Zero':'Absolute Frost',Arcane:'Aether',Poison:'Venom',Blood:'Crimson',Sound:'Resonance',Gravity:'Gravitic',Metal:'Iron',Light:'Radiant',Death:'Requiem',Spirit:'Wraith',Healing:'Mending',Storm:'Tempest',Chaos:'Chaotic',Order:'Ordered',Creation:'Genesis',Destruction:'Ruin',Portal:'Waygate',Summoning:'Conjurer',Illusion:'Mirage',Barrier:'Bulwark',Shield:'Aegis',Armor:'Titan',Reflection:'Mirror',Counter:'Riposte',Absorption:'Devour',Fortress:'Citadel',Sanctuary:'Haven',Abyss:'Abyssal',Void:'Null',Dragon:'Draconic'};
     const affinityColor={Fire:0xff704a,Water:0x45bfe8,Ice:0x8beaff,Lightning:0xffe45c,Wind:0x90f0c2,Earth:0xbba27a,Shadow:0x9878df,Space:0x62d9f5,Time:0xf5c874,Nature:0x72d27b,Holy:0xffe79a,Poison:0x9fe55f,Arcane:0x6fdcff};
+    const affinityTraits=[['Gravity','Water'],['Wind','Earth'],['Nature','Death'],['Time','Chaos'],['Holy','Shadow'],['Fire','Water'],['Space','Earth']];
+    const affinityMatchups={Fire:['Wood','Water'],Ice:['Water','Fire'],Water:['Fire','Lightning'],Wind:['Earth','Lightning'],Lightning:['Water','Earth'],Earth:['Lightning','Nature'],Metal:['Earth','Fire'],Wood:['Water','Poison'],Nature:['Poison','Fire'],Plant:['Water','Ice'],Poison:['Nature','Holy'],Beast:['Plant','Ice'],Light:['Shadow','Void'],Dark:['Light','Holy'],Shadow:['Psychic','Divine'],Void:['Space','Order'],Space:['Dimension','Gravity'],Time:['Space','Chaos'],Gravity:['Wind','Space'],Dimension:['Space','Reality'],Arcane:['Rune','Chaos'],Rune:['Arcane','Destruction'],Blood:['Life','Holy'],Soul:['Death','Void'],Spirit:['Death','Dark'],Death:['Spirit','Healing'],Necromancy:['Spirit','Holy'],Chaos:['Order','Reality'],Order:['Chaos','Illusion'],Holy:['Dark','Blood'],Divine:['Demon','Chaos'],Heavenly:['Demon','Void'],Celestial:['Dark','Creation'],Dragon:['Ice','Water'],Demon:['Holy','Divine'],Star:['Void','Shadow'],Moon:['Sun','Fire'],Sun:['Moon','Ice'],Crystal:['Sound','Earth'],Sound:['Crystal','Wind'],Illusion:['Psychic','Mind'],Psychic:['Mind','Void'],Mind:['Dream','Chaos'],Dream:['Mind','Light'],Curse:['Purification','Holy'],Barrier:['Destruction','Gravity'],Healing:['Poison','Death'],Defence:['Destruction','Chaos'],Summoning:['Sealing','Void'],Creation:['Chaos','Light'],Destruction:['Creation','Order'],Cosmic:['Gravity','Reality'],Reality:['Fate','Void'],Fate:['Chaos','Death'],Origin:['Infinity','Time'],Infinity:['Origin','Reality']};
+    const evolutionNames={Fire:['Emberheart','Advanced Fire','Hellfire','Dragon Flame','Divine Flame','Primordial Flame'],Ice:['Rimecaller','Advanced Ice','Frost','Absolute Zero','Eternal Winter','Primordial Rime'],Shadow:['Duskborn','Advanced Shadow','Shadow Monarch','Abyssal Sovereignty','Night Eternal','Primordial Shade'],Water:['Tideweaver','Advanced Water','Ocean Crown','Abyssal Current','World Sea','Primordial Tide'],Wind:['Skydancer','Advanced Wind','Tempest','Worldstorm','Heavenly Gale','Primordial Sky'],Lightning:['Stormspark','Advanced Lightning','Thunder Sovereign','Heavenpiercer','Divine Tempest','Primordial Thunder'],Earth:['Stoneheart','Advanced Earth','Mountain King','World Pillar','Titanic Crust','Primordial Bedrock'],Space:['Wayfinder','Advanced Space','Starfold','Celestial Expanse','Infinite Reach','Primordial Space'],Time:['Hourkeeper','Advanced Time','Chronarch','Eternal Moment','First Hour','Primordial Time'],Nature:['Greenwarden','Advanced Nature','World Tree','Worldroot','Eden Ascendant','Primordial Bloom']};
+    const affinityProfiles={};
+    elements.forEach((element,index)=>{
+      const name=element.name,aspect=aspectWords[name]||name.replace(/\s/g,''),traits=affinityMatchups[name]||affinityTraits[index%affinityTraits.length];
+      if(affinityColor[name]===undefined)affinityColor[name]=new THREE.Color().setHSL((index*.61803398875)%1,.72,.62).getHex();
+      affinityProfiles[name]={group:element.group,color:affinityColor[name],strength:traits[0],weakness:traits[1],evolution:evolutionNames[name]||[`${aspect} Spark`,`Advanced ${name}`,`${aspect} Ascendant`,`${aspect} Sovereign`,`Eternal ${aspect}`,`Primordial ${aspect}`]};
+    });
     for(const element of elements){
       const aspect=aspectWords[element.name]||element.name.replace(/\s/g,'');
       spellRoles.forEach((role,index)=>{
         const [effect,tail,kind,description,mana,cooldown,power]=role;
-        spellCatalog.push({id:`${element.name}:${effect}`,name:`${aspect} ${tail}`,affinity:element.name,group:element.group,effect,kind,description:`${description} ${element.name} affinity expression.`,mana,cooldown,power,tier:index===0?0:index<3?1:index<6?2:3,range:effect==='bolt'?18:effect==='ultimate'?11:effect==='control'?10:6,radius:effect==='ultimate'?9:effect==='burst'?5:effect==='chain'?4:0,status:({Fire:'burning',Lava:'burning',Magma:'burning',Ice:'freezing','Absolute Zero':'freezing',Lightning:'paralysis',Poison:'poison',Shadow:'curse',Curse:'curse',Death:'curse',Dark:'fear',Abyss:'fear',Water:'slow',Wind:'slow',Nature:'rooted',Wood:'rooted',Vine:'rooted',Flower:'blindness',Insect:'poison',Sound:'stun',Gravity:'slow',Time:'slow'})[element.name]||'slow',color:affinityColor[element.name]||0xb18cff});
+        const baseCategory=({bolt:'Offensive',burst:'Offensive',ward:'Defensive',dash:'Mobility',control:'Support',chain:'Offensive',heal:'Healing',summon:'Summoning',ultimate:'Ultimate',passive:'Passive'})[effect];
+        const category=effect==='ultimate'&&['Death','Necromancy','Void','Demon','Blood'].includes(element.name)?'Forbidden':effect==='ultimate'&&['Fate','Origin','Infinity','Reality'].includes(element.name)?'Hidden':baseCategory;
+        spellCatalog.push({id:`${element.name}:${effect}`,name:`${aspect} ${tail}`,affinity:element.name,group:element.group,effect,kind,category,description:`${description} ${element.name} affinity expression.`,mana,cooldown,power,tier:index===0?0:index<3?1:index<6?2:3,range:effect==='bolt'?18:effect==='ultimate'?11:effect==='control'?10:6,radius:effect==='ultimate'?9:effect==='burst'?5:effect==='chain'?4:0,status:({Fire:'burning',Lava:'burning',Magma:'burning',Ice:'freezing','Absolute Zero':'freezing',Lightning:'paralysis',Poison:'poison',Shadow:'curse',Curse:'curse',Death:'curse',Dark:'fear',Abyss:'fear',Water:'slow',Wind:'slow',Nature:'rooted',Wood:'rooted',Vine:'rooted',Flower:'blindness',Insect:'poison',Sound:'stun',Gravity:'slow',Time:'slow'})[element.name]||'slow',color:affinityColor[element.name]||0xb18cff});
       });
     }
-    const hybridPaths=[['Fire','Wind','Inferno Storm','ultimate'],['Water','Ice','Absolute Frost','control'],['Nature','Earth','World Tree','heal'],['Shadow','Death','Abyss Monarch','chain'],['Space','Time','Chrono Dimension','dash'],['Holy','Light','Divine Radiance','burst'],['Lightning','Metal','Thunder Forge','bolt']];
+    const hybridPaths=[['Fire','Wind','Inferno Storm','ultimate'],['Water','Ice','Absolute Zero','control'],['Lightning','Wind','Thunderstorm','chain'],['Earth','Metal','Titan Forge','burst'],['Light','Healing','Sacred Restoration','heal'],['Shadow','Death','Eclipse Necromancy','chain'],['Space','Time','Chrono Dimension','dash'],['Nature','Earth','World Tree','heal'],['Fire','Ice','Chaos Element','ultimate'],['Fire','Water','Steam Dragon','burst'],['Water','Nature','Verdant Tide','heal'],['Poison','Shadow','Miasma Veil','control'],['Light','Order','Solar Edict','ward'],['Dragon','Fire','Drakefire Dominion','ultimate'],['Void','Shadow','Eventide Maw','chain'],['Moon','Time','Lunar Reprise','dash'],['Gravity','Space','Event Horizon','burst'],['Sound','Illusion','Phantom Symphony','control'],['Demon','Blood','Crimson Pact','chain'],['Holy','Barrier','Sanctuary Aegis','ward'],['Chaos','Order','Equilibrium Break','ultimate'],['Crystal','Earth','Prism Bastion','ward'],['Plant','Poison','Thornblight','control'],['Star','Light','Astral Beacon','bolt'],['Soul','Spirit','Anima Concord','heal'],['Creation','Destruction','Genesis Rupture','ultimate'],['Fate','Reality','Fated Rewrite','control'],['Sun','Moon','Eclipse Corona','burst'],['Wind','Lightning','Skybreaker Circuit','bolt'],['Metal','Lightning','Stormforge','chain']];
     for(const [first,second,name,effect] of hybridPaths)spellCatalog.push({id:`hybrid:${name}`,name,affinity:`${first} + ${second}`,requirements:[first,second],group:'Hybrid',effect,kind:'Hybrid technique',description:`A unique convergence of ${first} and ${second}; its paired effects grow with both affinities.`,mana:32,cooldown:36,power:34,tier:4,range:effect==='bolt'?20:11,radius:effect==='ultimate'?10:effect==='burst'?7:5,status:first==='Ice'||second==='Ice'?'freezing':'stun',color:affinityColor[first]||0xffdf8b});
     const buildNodes=[['Elemental Scholar','Elemental','Damage from elemental spells +8%.',1],['Shadowstep','Assassin','Dash cooldown reduced by 15%.',1],['Sanctified Pulse','Divine','Healing restores 15% more.',1],['Iron Resolve','Defender','Incoming damage reduced by 6%.',1],['Deep Wells','Mage','Maximum mana +15.',1],['Kindled Mastery','Elemental','Elemental skill XP +20%.',2],['Umbral Harvest','Shadow','Defeats restore 5 mana.',2],['Warden Circle','Defender','Barrier duration +25%.',2],['Living Current','Healer','Healing spells also restore 4 mana.',2],['Spirit Covenant','Summoner','Control spells gain +2 range.',2],['Hybrid Resonance','Hybrid','Hybrid spell damage +12%.',3],['Sovereign Will','Custom','All spell cooldowns reduced by 8%.',3]];
+    const rareTitleNames=['Shadow Monarch','Dragon Emperor','Phoenix Sovereign','Celestial Guardian','Void Walker','Time Keeper','World Tree Guardian','Divine Apostle','Chaos King','Eternal Frost Sovereign','Starborn','Abyssal Lord'];
     function registerRareForm(title,affinity){
       const id=`awakening:${title}`;if(spellCatalog.some(spell=>spell.id===id))return;
-      spellCatalog.push({id,name:`${title} Awakening`,affinity,group:'Special Awakening',effect:'awakening',kind:'Transformation',description:`A rare title transformation: ${title}. Grants a temporary combat form and aura.`,mana:40,cooldown:60,power:55,tier:5,range:0,radius:10,status:'stun',color:affinityColor[affinity]||0xffdf8b});
+      spellCatalog.push({id,name:`${title} Awakening`,affinity,group:'Special Awakening',effect:'awakening',kind:'Transformation',description:`A rare title transformation: ${title}. Grants a temporary combat form and aura.`,mana:40,cooldown:60,power:55,tier:4,range:0,radius:10,status:'stun',color:affinityColor[affinity]||0xffdf8b});
     }
-    const state={hp:100,maxHp:100,mp:100,maxMp:100,xp:0,level:1,damage:18,mastery:{'Arcane Bolt':0,'Mending Light':0,'Aether Nova':0,'Ember Dart':0,'Frost Needle':0,'Wind Step':0},unlocked:new Set(['Arcane Bolt','Mending Light','Aether Nova','Ember Dart','Frost Needle','Wind Step']),active:'Arcane Bolt',coins:0,affinities:['Arcane'],affinityXp:{Arcane:0},skillXp:{},awakenings:[],titles:[],achievements:[],rareForms:{},skillNodes:[],kills:0,skillPoints:0,hunterRank:'F',cooldowns:{},buffs:{ward:0,transformation:0},equipped:['Arcane Bolt','Mending Light','Aether Nova'],examPassed:[]};
+    function registerSkillEvolution(spell,evolvedId=`evolved:${spell.id}`){
+      if(!spell||spell.id.startsWith('evolved:'))return;
+      if(spellCatalog.some(item=>item.id===evolvedId)){state.skillEvolutions[spell.id]=evolvedId;return}
+      const evolved={...spell,id:evolvedId,name:`${spell.name} Ascendant`,kind:`${spell.kind} evolution`,description:`${spell.description} Evolved through Grandmaster mastery.`,mana:Math.ceil(spell.mana*1.2),cooldown:Math.ceil(spell.cooldown*1.25),power:Math.ceil(spell.power*1.4),requirements:spell.requirements?[...spell.requirements]:undefined};
+      state.skillEvolutions[spell.id]=evolvedId;spellCatalog.push(evolved);
+    }
+    const state={hp:100,maxHp:100,mp:100,maxMp:100,xp:0,level:1,damage:18,attributes:{strength:0,vitality:0,intellect:0,agility:0},attributePoints:0,mastery:{'Arcane Bolt':0,'Mending Light':0,'Aether Nova':0,'Ember Dart':0,'Frost Needle':0,'Wind Step':0},unlocked:new Set(['Arcane Bolt','Mending Light','Aether Nova','Ember Dart','Frost Needle','Wind Step']),active:'Arcane Bolt',coins:0,affinities:['Arcane'],affinityXp:{Arcane:0},affinityRarity:{Arcane:'Common'},skillXp:{},skillEvolutions:{},awakenings:[],titles:[],achievements:[],rareForms:{},skillNodes:[],kills:0,contractKills:{},rankContractsClaimed:[],skillPoints:0,hunterRank:'F',cooldowns:{},buffs:{ward:0,transformation:0},equipped:['Arcane Bolt','Mending Light','Aether Nova'],examPassed:[],completedTrials:[],activeTrial:null};
+    const saveKey='infiniteRealms.phase3';
+    const finiteProgress=(value,fallback,min,max)=>Number.isFinite(Number(value))?THREE.MathUtils.clamp(Number(value),min,max):fallback;
+    const stringList=(value,allowed,maxLength=120)=>Array.isArray(value)?[...new Set(value.filter(item=>typeof item==='string'&&item.length<=maxLength&&(!allowed||allowed.has(item))))]:[];
+    const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    function numberMap(value,max=1000000){
+      if(!value||typeof value!=='object'||Array.isArray(value))return {};
+      return Object.fromEntries(Object.entries(value).slice(0,2000).filter(([key,item])=>key.length<=120&&Number.isFinite(Number(item))).map(([key,item])=>[key,finiteProgress(item,0,0,max)]));
+    }
     function loadProgress(){
-      try{const saved=JSON.parse(localStorage.getItem('infiniteRealms.phase3'));if(!saved)return;
-        for(const key of ['hp','maxHp','mp','maxMp','xp','level','coins','kills','skillPoints','hunterRank','active'])if(saved[key]!==undefined)state[key]=saved[key];
-        for(const key of ['mastery','affinityXp','skillXp','rareForms'])if(saved[key]&&typeof saved[key]==='object')state[key]=saved[key];
+      try{const saved=JSON.parse(localStorage.getItem(saveKey));if(!saved||typeof saved!=='object'||Array.isArray(saved))return;
+        state.level=Math.floor(finiteProgress(saved.level,1,1,10000));
+        state.maxHp=Math.floor(finiteProgress(saved.maxHp,100,1,100000));
+        state.maxMp=Math.floor(finiteProgress(saved.maxMp,100,1,100000));
+        state.hp=finiteProgress(saved.hp,state.maxHp,1,state.maxHp);
+        state.mp=finiteProgress(saved.mp,state.maxMp,0,state.maxMp);
+        state.xp=finiteProgress(saved.xp,0,0,99);
+        state.coins=Math.floor(finiteProgress(saved.coins,0,0,100000000));
+        state.kills=Math.floor(finiteProgress(saved.kills,0,0,100000000));
+        state.skillPoints=Math.floor(finiteProgress(saved.skillPoints,0,0,1000000));
+        state.attributePoints=Math.floor(finiteProgress(saved.attributePoints,0,0,1000000));
+        const migratedRank=saved.hunterRank==='National'?'EX':saved.hunterRank==='Monarch'?'Mythical':saved.hunterRank;
+        state.hunterRank=hunterRanks.includes(migratedRank)?migratedRank:'F';
+        state.active=typeof saved.active==='string'?saved.active:state.active;
+        for(const key of Object.keys(state.attributes))state.attributes[key]=Math.floor(finiteProgress(saved.attributes?.[key],0,0,100000));
+        for(const key of ['mastery','affinityXp','skillXp'])state[key]=numberMap(saved[key]);
+        if(saved.affinityRarity&&typeof saved.affinityRarity==='object'&&!Array.isArray(saved.affinityRarity))state.affinityRarity=Object.fromEntries(Object.entries(saved.affinityRarity).filter(([name,rarity])=>affinityProfiles[name]&&rarityNames.includes(rarity)));
+        state.rareForms=saved.rareForms&&typeof saved.rareForms==='object'&&!Array.isArray(saved.rareForms)?Object.fromEntries(Object.entries(saved.rareForms).filter(([title,affinity])=>rareTitleNames.includes(title)&&affinityProfiles[affinity])):{};
         state.cooldowns={};
-        for(const key of ['affinities','awakenings','titles','achievements','skillNodes','examPassed','equipped'])if(Array.isArray(saved[key]))state[key]=saved[key];
-        if(Array.isArray(saved.unlocked))state.unlocked=new Set(saved.unlocked);
+        state.affinities=stringList(saved.affinities,new Set(Object.keys(affinityProfiles))).slice(0,elements.length);
+        if(!state.affinities.length)state.affinities=['Arcane'];
+        for(const key of ['awakenings','titles','achievements'])state[key]=stringList(saved[key],null,240).slice(-500);
+        state.skillNodes=stringList(saved.skillNodes,new Set(buildNodes.map(node=>node[0])));
+        state.examPassed=stringList(saved.examPassed,new Set(hunterRanks));
+        state.completedTrials=stringList(saved.completedTrials,new Set(trialSites.map(site=>site.id)));
+        state.rankContractsClaimed=stringList(saved.rankContractsClaimed,new Set(hunterRanks));
+        state.contractKills=numberMap(saved.contractKills);
+        state.contractKills=Object.fromEntries(Object.entries(state.contractKills).filter(([rank])=>hunterRanks.includes(rank)));
+        state.equipped=stringList(saved.equipped,null,120).slice(0,3);
+        if(!state.equipped.length)state.equipped=['Arcane Bolt','Mending Light','Aether Nova'];
+        state.unlocked=new Set([...state.unlocked,...stringList(saved.unlocked,null,120).slice(0,spellCatalog.length+20)]);
+        for(const name of state.affinities)if(!rarityNames.includes(state.affinityRarity[name]))state.affinityRarity[name]='Common';
+        state.skillEvolutions={};
+        if(saved.skillEvolutions&&typeof saved.skillEvolutions==='object'&&!Array.isArray(saved.skillEvolutions)){
+          for(const [id,evolvedId] of Object.entries(saved.skillEvolutions)){
+            const base=spellCatalog.find(spell=>spell.id===id);
+            if(base&&evolvedId===`evolved:${id}`)registerSkillEvolution(base,evolvedId);
+          }
+        }
+        state.activeTrial=null;
         for(const [title,affinity] of Object.entries(state.rareForms))registerRareForm(title,affinity);
-        state.hp=Math.min(state.maxHp,Math.max(1,state.hp));state.mp=Math.min(state.maxMp,Math.max(0,state.mp));
+        state.affinityXp=Object.fromEntries(Object.entries(state.affinityXp).filter(([name])=>state.affinities.includes(name)));
+        state.affinityRarity=Object.fromEntries(Object.entries(state.affinityRarity).filter(([name])=>state.affinities.includes(name)));
+        saveProgress();
       }catch(error){console.warn('Progress save could not be loaded.',error)}
     }
-    function saveProgress(){try{localStorage.setItem('infiniteRealms.phase3',JSON.stringify({...state,unlocked:[...state.unlocked]}))}catch(error){console.warn('Progress save could not be written.',error)}}
+    function saveProgress(){try{localStorage.setItem(saveKey,JSON.stringify({...state,saveVersion:5,activeTrial:null,unlocked:[...state.unlocked]}))}catch(error){console.warn('Progress save could not be written.',error)}}
     loadProgress();
-    let selectedCat='All',selectedSection='Grimoire';
+    let selectedCat='All',selectedSkillCat='All',selectedSection='Grimoire';
+    const masteryStages=['Beginner','Novice','Intermediate','Advanced','Expert','Master','Grandmaster','Transcendent'];
+    const masteryThresholds=[0,10,30,70,140,260,480,800];
     function ui(){
       document.getElementById('hpbar').style.width=(state.hp/state.maxHp*100)+'%';
       document.getElementById('mpbar').style.width=(state.mp/state.maxMp*100)+'%';
@@ -548,29 +632,31 @@
     }
     function openPanel(){document.getElementById('panel').style.display='block';renderPanel()}
     function affinityRank(name){const xp=state.affinityXp[name]||0;let rank=0;for(let i=1;i<rankXp.length;i++)if(xp>=rankXp[i])rank=i;return rank}
-    function skillRank(id){const xp=state.skillXp[id]||0;let rank=0;for(let i=1;i<rankXp.length;i++)if(xp>=rankXp[i])rank=i;return rank}
+    function skillRank(id){const xp=state.skillXp[id]||0;let rank=0;for(let i=1;i<masteryThresholds.length;i++)if(xp>=masteryThresholds[i])rank=i;return rank}
     function renderPanel(){
-      const sectionNames=['Grimoire','Awakening','Skill Tree','Hunter Rank','Status'];
+      const sectionNames=['Grimoire','Awakening','Magic Evolution','Skill Tree','Hunter Rank','Status'];
       const nextXp=100-state.xp;
       document.getElementById('profile').innerHTML=`<div class="progress-summary"><span>LV ${state.level}</span><span>${state.hunterRank} Hunter</span><span>${state.affinities.length} affinity${state.affinities.length===1?'':'ies'}</span><span>${state.kills} defeats</span><span>${state.coins} coins</span><span>${state.skillPoints} skill points</span></div><div class="tabs">${sectionNames.map(name=>`<button class="tab ${selectedSection===name?'active':''}" data-section="${name}">${name}</button>`).join('')}</div>`;
       document.querySelectorAll('[data-section]').forEach(button=>button.onclick=()=>{selectedSection=button.dataset.section;renderPanel()});
       const tabs=document.getElementById('tabs'),skills=document.getElementById('skills');
       if(selectedSection==='Grimoire'){
-        tabs.innerHTML=`<div class="filter-row">${['All',...Object.keys(magicGroups)].map(group=>`<button class="tab ${selectedCat===group?'active':''}" data-group="${group}">${group}</button>`).join('')}</div><div class="filter-row">${state.affinities.map(name=>`<button class="tab ${selectedCat===name?'active':''}" data-affinity="${name}">${name} · ${rankNames[affinityRank(name)]}</button>`).join('')}</div><div class="filter-row">${state.equipped.map((id,index)=>`<span class="progress-box">Slot ${index+1}: ${spellCatalog.find(spell=>spell.id===id)?.name||id}</span>`).join('')}</div>`;
+        tabs.innerHTML=`<div class="filter-row">${['All',...Object.keys(magicGroups)].map(group=>`<button class="tab ${selectedCat===group?'active':''}" data-group="${group}">${group}</button>`).join('')}</div><div class="filter-row">${['All','Offensive','Defensive','Healing','Mobility','Summoning','Support','Ultimate','Forbidden','Hidden','Passive'].map(category=>`<button class="tab ${selectedSkillCat===category?'active':''}" data-skill-category="${category}">${category}</button>`).join('')}</div><div class="filter-row">${state.affinities.map(name=>`<button class="tab ${selectedCat===name?'active':''}" data-affinity="${name}">${name} · ${state.affinityRarity[name]||'Common'} · ${rankNames[affinityRank(name)]}</button>`).join('')}</div><input id="codexSearch" type="search" placeholder="Search spells and affinities" aria-label="Search spells and affinities" style="width:min(420px,100%);padding:9px;margin:6px 0;background:#101d2d;border:1px solid #52718d;color:#eef7ff;border-radius:6px"><div class="filter-row">${state.equipped.map((id,index)=>`<span class="progress-box">Slot ${index+1}: ${escapeHtml(spellCatalog.find(spell=>spell.id===id)?.name||id)}</span>`).join('')}</div>`;
         skills.innerHTML='';
         const chosenAffinity=state.affinities.includes(selectedCat)?selectedCat:null;
-        const list=spellCatalog.filter(spell=>(chosenAffinity?spell.affinity===chosenAffinity:(selectedCat==='All'||spell.group===selectedCat))&&(state.affinities.includes(spell.affinity)||selectedCat!=='All')).slice(0,72);
+        const list=spellCatalog.filter(spell=>(chosenAffinity?spell.affinity===chosenAffinity:(selectedCat==='All'||spell.group===selectedCat))&&(state.affinities.includes(spell.affinity)||selectedCat!=='All')&&(selectedSkillCat==='All'||spell.category===selectedSkillCat)).slice(0,100);
         skills.innerHTML=list.map(spell=>{
-          const known=spellAvailable(spell),rank=skillRank(spell.id),needRank=rankNames[spell.tier],threshold=rankXp[rank+1]||rankXp.at(-1),progress=rank===rankNames.length-1?100:Math.min(100,(state.skillXp[spell.id]||0)/threshold*100),equipped=state.equipped.indexOf(spell.id);
-          return `<div class="skill"><strong>${spell.name}</strong><em>${spell.affinity} · ${spell.kind} · ${known?rankNames[rank]+' RANK':'REQUIRES '+needRank}</em><p>${spell.description}<br>${spell.mana} MP · ${spell.cooldown}s cooldown · ${spell.range}m range · power ${spell.power}</p><div class="rankbar"><i style="width:${progress}%"></i></div><p>Mastery ${state.skillXp[spell.id]||0} XP${equipped>=0?` · Equipped ${equipped+1}`:''}</p>${known?`<button data-cast="${spell.id}">Cast</button><button data-equip="${spell.id}">Equip</button>`:'<button disabled>Affinity / rank locked</button>'}</div>`;
+          const known=spellAvailable(spell),rank=skillRank(spell.id),threshold=masteryThresholds[rank+1]||masteryThresholds.at(-1),progress=rank===masteryStages.length-1?100:Math.min(100,(state.skillXp[spell.id]||0)/threshold*100),equipped=state.equipped.indexOf(spell.id);
+          return `<div class="skill" data-search="${`${spell.name} ${spell.affinity} ${spell.kind} ${spell.description}`.toLowerCase()}"><strong>${spell.name}</strong><em>${spell.affinity} · ${spell.kind} · ${known?masteryStages[rank]:'REQUIRES '+(rarityNames[spell.tier>=5?5:spell.tier>=4?2:0])}</em><p>${spell.description}<br>${spell.mana} MP · ${spell.cooldown}s cooldown · ${spell.range}m range · power ${spell.power}</p><div class="rankbar"><i style="width:${progress}%"></i></div><p>${masteryStages[rank]} · ${state.skillXp[spell.id]||0} mastery XP${equipped>=0?` · Equipped ${equipped+1}`:''}</p>${known?`<button data-cast="${spell.id}">Cast</button><button data-equip="${spell.id}">Equip</button>`:'<button disabled>Affinity / rarity locked</button>'}</div>`;
         }).join('')||'<div class="progress-box">No spells in this view. Awaken an affinity to discover its spell family.</div>';
         tabs.querySelectorAll('[data-group]').forEach(button=>button.onclick=()=>{selectedCat=button.dataset.group;renderPanel()});
         tabs.querySelectorAll('[data-affinity]').forEach(button=>button.onclick=()=>{selectedCat=button.dataset.affinity;renderPanel()});
+        tabs.querySelectorAll('[data-skill-category]').forEach(button=>button.onclick=()=>{selectedSkillCat=button.dataset.skillCategory;renderPanel()});
+        document.getElementById('codexSearch').oninput=event=>{const query=event.target.value.toLowerCase();skills.querySelectorAll('[data-search]').forEach(card=>card.hidden=!card.dataset.search.includes(query))};
         skills.querySelectorAll('[data-cast]').forEach(button=>button.onclick=()=>castSpell(button.dataset.cast));
         skills.querySelectorAll('[data-equip]').forEach(button=>button.onclick=()=>equipSpell(button.dataset.equip));
       }else if(selectedSection==='Awakening'){
-        const probabilities='Common 60% · Rare 25% · Legendary 10% · Mythical 4% · Divine 1%';
-        tabs.innerHTML=`<div class="progress-box">Affinity collection: ${state.affinities.join(' · ')}<br>Rarity draw: ${probabilities}<br>Awakening trial: reach level 3 and defeat 3 creatures. Additional draws cost 25 coins.</div><button class="tab" id="awakenBtn">Attempt Awakening</button><div class="progress-box">Hidden trial: level 8, 20 defeats, 75 coins. Forbidden trial: level 12, 35 defeats, 150 coins.</div><button class="tab" id="hiddenTrial">Hidden affinity trial</button><button class="tab" id="forbiddenTrial">Forbidden affinity trial</button><div class="progress-box">Hybrid paths unlock when both component affinities are awakened: Fire + Wind, Water + Ice, Nature + Earth, Shadow + Death, Space + Time, Holy + Light, Lightning + Metal.</div><div class="progress-box">Rare titles: ${state.titles.join(' · ')||'None'}<br>Awakenings: ${state.awakenings.join(' · ')||'None'}</div>`;
+        const odds=rarityNames.map((name,index)=>`${name} ${(rarityWeights[index]*100).toFixed(index<3?0:2)}%`).join(' · ');
+        tabs.innerHTML=`<div class="progress-box">Affinity collection: ${state.affinities.map(name=>`${name} (${state.affinityRarity[name]||'Common'})`).join(' · ')}<br>Awakening odds: ${odds}. Higher rarity improves spell output and opens advanced techniques.</div><button class="tab" id="awakenBtn">Attempt Awakening</button><div class="progress-box">Hidden trial: level 8, 20 defeats, 75 coins. Forbidden trial: level 12, 35 defeats, 150 coins.</div><button class="tab" id="hiddenTrial">Hidden affinity trial</button><button class="tab" id="forbiddenTrial">Forbidden affinity trial</button><div class="progress-box">Magic trials (walk to a site and press E): ${trialSites.map(site=>`${site.name} · LV ${site.level}${state.completedTrials.includes(site.id)?' · CLEARED':''}`).join(' / ')}</div><div class="progress-box">Hybrid paths include Inferno Storm, Absolute Zero, Thunderstorm, Titan Forge, Sacred Restoration, Eclipse Necromancy, Chrono Dimension, World Tree, and 22 further convergences.</div><div class="progress-box">Rare titles: ${state.titles.map(escapeHtml).join(' · ')||'None'}<br>Awakening history: ${state.awakenings.map(escapeHtml).join(' · ')||'None'}</div>`;
         skills.innerHTML='';document.getElementById('awakenBtn').onclick=attemptAwakening;document.getElementById('hiddenTrial').onclick=()=>attemptSpecialAwakening('Hidden');document.getElementById('forbiddenTrial').onclick=()=>attemptSpecialAwakening('Forbidden');
       }else if(selectedSection==='Skill Tree'){
         tabs.innerHTML=`<div class="progress-box">Spend points earned from leveling. Reset costs 100 coins. ${state.skillPoints} points available.</div><button class="tab" id="resetTree">Reset tree (100 coins)</button>`;
@@ -578,36 +664,73 @@
         document.getElementById('resetTree').onclick=()=>{if(state.coins<100){toast('Not enough coins','A skill reset costs 100 coins.');return}state.coins-=100;state.skillPoints+=state.skillNodes.reduce((sum,name)=>sum+(buildNodes.find(node=>node[0]===name)?.[3]||0),0);if(state.skillNodes.includes('Deep Wells'))state.maxMp=Math.max(100,state.maxMp-15);state.mp=Math.min(state.mp,state.maxMp);state.skillNodes=[];saveProgress();renderPanel()};
         skills.querySelectorAll('[data-node]').forEach(button=>button.onclick=()=>{const node=buildNodes.find(item=>item[0]===button.dataset.node);if(!node||state.skillPoints<node[3])return;state.skillPoints-=node[3];state.skillNodes.push(node[0]);if(node[0]==='Deep Wells'){state.maxMp+=15;state.mp+=15}saveProgress();renderPanel()});
       }else if(selectedSection==='Hunter Rank'){
-        const hunterRanks=['F','E','D','C','B','A','S','SS','SSS','National','Monarch','Transcendent'],rankIndex=Math.max(0,hunterRanks.indexOf(state.hunterRank)),requiredLevel=(rankIndex+1)*3,requiredKills=(rankIndex+1)*5;
-        tabs.innerHTML=`<div class="progress-box"><strong>${state.hunterRank} RANK HUNTER</strong><br>Next exam: level ${requiredLevel}, ${requiredKills} defeats, and ${Math.min(3,state.affinities.length)} affinity mastery ranks at C or higher.<br>Progress: level ${state.level}/${requiredLevel} · defeats ${state.kills}/${requiredKills}</div><button class="tab" id="rankExam">Take promotion exam</button><div class="progress-box">Dungeon access: ${state.level>=6?'Aether Vault open':'Aether Vault requires level 6'} · ${state.level>=12?'Moonroot Grotto open':'Moonroot Grotto requires level 12'}</div>`;
-        skills.innerHTML='';document.getElementById('rankExam').onclick=()=>attemptRankExam(hunterRanks,requiredLevel,requiredKills);
+        const rankIndex=Math.max(0,hunterRanks.indexOf(state.hunterRank)),requiredLevel=(rankIndex+1)*2,requiredKills=(rankIndex+1)*4;
+        const availableContracts=hunterRanks.slice(0,rankIndex+1).filter(rank=>!state.rankContractsClaimed.includes(rank));
+        const contractsHtml=availableContracts.map(rank=>{
+          const index=hunterRanks.indexOf(rank),target=3+index*2,progress=state.contractKills[rank]||0;
+          return `<div class="progress-box"><strong>${rank} Guild Contract</strong><br>Defeat ${target} creatures at this rank. Progress: ${Math.min(target,progress)}/${target}. Reward: ${15+index*5} coins and ${15+index*5} XP.<br><button class="tab" data-claim-contract="${rank}" ${progress<target?'disabled':''}>Claim ${rank} contract</button></div>`;
+        }).join('')||'<div class="progress-box">All available guild contracts claimed.</div>';
+        tabs.innerHTML=`<div class="progress-box"><strong>${state.hunterRank} HUNTER</strong><br>Next examination: level ${requiredLevel}, ${requiredKills} defeats, and ${Math.min(3,state.affinities.length)} affinity mastery ranks at C or higher.<div class="rankbar"><i style="width:${Math.min(100,state.level/requiredLevel*100)}%"></i></div>Progress: level ${state.level}/${requiredLevel} · defeats ${state.kills}/${requiredKills}</div><button class="tab" id="rankExam">Challenge examiner</button>${contractsHtml}<div class="progress-box">On exam victory: rank title, skill point, maximum HP/MP, and rank-scaled coin reward. Each rank exam summons a guardian; realm trials also award affinity discoveries.</div>${state.examPassed.map(rank=>`<span class="progress-box">${rank} exam passed</span>`).join('')}`;
+        skills.innerHTML='';document.getElementById('rankExam').onclick=()=>startRankExam(hunterRanks,requiredLevel,requiredKills);
+        tabs.querySelectorAll('[data-claim-contract]').forEach(button=>button.onclick=()=>claimRankContract(button.dataset.claimContract));
+      }else if(selectedSection==='Magic Evolution'){
+        const hiddenNames=['Fate','Reality','Origin','Infinity'];
+        tabs.innerHTML=`<div class="progress-box">Affinity evolution responds to use. Higher rarity improves spell output; rank gates advanced techniques. Skill mastery unlocks Ascendant variants at Grandmaster.</div><input id="evolutionSearch" type="search" placeholder="Search affinities and evolved skills" aria-label="Search affinities and evolved skills" style="width:min(420px,100%);padding:9px;margin:6px 0;background:#101d2d;border:1px solid #52718d;color:#eef7ff;border-radius:6px"><div class="progress-box">Hidden affinities: ${hiddenNames.map(name=>state.affinities.includes(name)?`${name} discovered`:'??? undiscovered').join(' · ')}</div>`;
+        const affinityCards=state.affinities.map(name=>{
+          const profile=affinityProfiles[name],rank=affinityRank(name),step=Math.min(profile.evolution.length-1,Math.floor(rank/2)),nextThreshold=rankXp[Math.min(rankNames.length-1,(step+1)*2)],progress=step===profile.evolution.length-1?100:Math.min(100,(state.affinityXp[name]||0)/nextThreshold*100);
+          return `<div class="skill" data-evolution-search="${`${name} ${profile.strength} ${profile.weakness} ${profile.evolution.join(' ')}`.toLowerCase()}" style="border-color:#${profile.color.toString(16).padStart(6,'0')}"><strong>${name}</strong><em>${state.affinityRarity[name]||'Common'} · ${rankNames[rank]} rank · ${profile.group}</em><p>Strong against ${profile.strength} · vulnerable to ${profile.weakness}<br>Evolution: ${profile.evolution.map((form,index)=>index<=step?`<b>${form}</b>`:form).join(' → ')}</p><div class="rankbar"><i style="width:${progress}%;background:#${profile.color.toString(16).padStart(6,'0')}"></i></div><p>${profile.evolution[step]} · ${state.affinityXp[name]||0} affinity mastery</p></div>`;
+        }).join('');
+        const skillCards=spellCatalog.filter(spell=>spellAvailable(spell)&&((state.skillXp[spell.id]||0)>0||state.equipped.includes(spell.id)||spell.id.startsWith('evolved:'))).slice(0,100).map(spell=>{
+          const stage=skillRank(spell.id),evolved=state.skillEvolutions[spell.id],next=evolved?spellCatalog.find(item=>item.id===evolved)?.name:'Reach Grandmaster to evolve';
+          return `<div class="skill" data-evolution-search="${`${spell.name} ${spell.affinity} ${spell.category}`.toLowerCase()}"><strong>${spell.name}</strong><em>${spell.affinity} · ${spell.category} · ${masteryStages[stage]}</em><p>${spell.description}<br>${spell.mana} MP · ${spell.cooldown}s cooldown · power ${spell.power}</p><div class="rankbar"><i style="width:${Math.min(100,(state.skillXp[spell.id]||0)/masteryThresholds[Math.min(stage+1,masteryThresholds.length-1)]*100)}%"></i></div><p>Evolution: ${next||'Not yet recorded'}</p></div>`;
+        }).join('');
+        skills.innerHTML=affinityCards+skillCards||'<div class="progress-box">No affinities awakened.</div>';
+        document.getElementById('evolutionSearch').oninput=event=>{const query=event.target.value.toLowerCase();skills.querySelectorAll('[data-evolution-search]').forEach(card=>card.hidden=!card.dataset.evolutionSearch.includes(query))};
       }else{
-        tabs.innerHTML=`<div class="progress-box">Level ${state.level} · XP ${state.xp}/100 (${nextXp} to level) · hunter rank ${state.hunterRank}<br>HP ${Math.ceil(state.hp)}/${state.maxHp} · MP ${Math.ceil(state.mp)}/${state.maxMp}<br>Affinity ranks: ${state.affinities.map(name=>`${name} ${rankNames[affinityRank(name)]}`).join(' · ')}</div><div class="progress-box">Combat: ${state.kills} defeats · skill points ${state.skillPoints} · coins ${state.coins}<br>Equipped: ${state.equipped.join(' / ')}</div><div class="progress-box">Achievements: ${state.achievements.join(' · ')||'No achievements yet'}<br>Awakenings: ${state.awakenings.join(' · ')||'None'}</div>`;
-        skills.innerHTML='';
+        tabs.innerHTML=`<div class="progress-box">Level ${state.level} · XP ${state.xp}/100 (${nextXp} to level) · hunter rank ${state.hunterRank}<br>HP ${Math.ceil(state.hp)}/${state.maxHp} · MP ${Math.ceil(state.mp)}/${state.maxMp}<br>Affinity ranks: ${state.affinities.map(name=>`${name} ${rankNames[affinityRank(name)]}`).join(' · ')}</div><div class="progress-box">Combat: ${state.kills} defeats · skill points ${state.skillPoints} · attribute points ${state.attributePoints} · coins ${state.coins}<br>Equipped: ${state.equipped.map(id=>escapeHtml(spellCatalog.find(spell=>spell.id===id)?.name||id)).join(' / ')}</div><div class="progress-box">Spend 2 attribute points per level. Strength improves melee; vitality reduces damage; intellect expands mana; agility increases movement speed.</div>${Object.entries({strength:'Melee power',vitality:'Damage resistance',intellect:'Maximum mana',agility:'Move speed'}).map(([attribute,description])=>`<div class="skill"><strong>${attribute[0].toUpperCase()+attribute.slice(1)} · ${state.attributes[attribute]}</strong><em>${description}</em><button data-attribute="${attribute}" ${state.attributePoints<1?'disabled':''}>Add point</button></div>`).join('')}<div class="progress-box">Achievements: ${state.achievements.map(escapeHtml).join(' · ')||'No achievements yet'}<br>Titles: ${state.titles.map(escapeHtml).join(' · ')||'None'}<br>Awakening history: ${state.awakenings.map(escapeHtml).join(' · ')||'None'}</div>`;
+        skills.innerHTML='';tabs.querySelectorAll('[data-attribute]').forEach(button=>button.onclick=()=>allocateAttribute(button.dataset.attribute));
       }
-      document.getElementById('panelIntro').textContent=selectedSection==='Grimoire'?`${spellCatalog.length} codex entries · ${state.affinities.length} awakened affinities · mastery increases on successful use.`:'Progress is saved on this device. Rank and affinity requirements gate advancement.';
+      document.getElementById('panelIntro').textContent=selectedSection==='Grimoire'?`${spellCatalog.length} codex entries · ${state.affinities.length} awakened affinities · mastery increases on successful use.`:selectedSection==='Magic Evolution'?'Affinity paths, spell mastery, and evolved abilities.':'Progress is saved on this device. Rank and affinity requirements gate advancement.';
+    }
+    function allocateAttribute(attribute){
+      if(!Object.hasOwn(state.attributes,attribute)||state.attributePoints<1)return;
+      state.attributePoints--;state.attributes[attribute]++;
+      if(attribute==='vitality'){state.maxHp+=5;state.hp+=5}
+      if(attribute==='intellect'){state.maxMp+=5;state.mp+=5}
+      saveProgress();ui();renderPanel();toast(`${attribute[0].toUpperCase()+attribute.slice(1)} increased`,`${state.attributes[attribute]} total.`);
     }
     function equipSpell(id){const spell=spellCatalog.find(item=>item.id===id);if(!spell||!spellAvailable(spell))return;const current=state.equipped.indexOf(id);if(current>=0){toast('Already equipped',`This spell is in slot ${current+1}.`);return}const slot=state.equipped.findIndex(item=>!spellCatalog.some(candidate=>candidate.id===item));const index=slot>=0?slot:state.equipped.length%3;state.equipped[index]=id;state.active=spell.name;saveProgress();renderPanel();ui();toast('Ability equipped',`${spell.name} · slot ${index+1}`)}
     function gainSpellXp(spell,amount=4){
       if(spell.group==='Elemental'&&treeBonus('Kindled Mastery'))amount=Math.ceil(amount*1.2);
+      const requirements=spell.requirements||[spell.affinity],rarityBonus=requirements.reduce((sum,name)=>sum+Math.max(0,rarityNames.indexOf(state.affinityRarity[name]||'Common'))*.025,0)/requirements.length;
+      amount=Math.ceil(amount*(1+rarityBonus));
       const before=skillRank(spell.id);state.skillXp[spell.id]=(state.skillXp[spell.id]||0)+amount;
-      const affinityXp=spell.requirements||[spell.affinity];for(const affinity of affinityXp){const oldRank=affinityRank(affinity);state.affinityXp[affinity]=(state.affinityXp[affinity]||0)+Math.ceil(amount*.65);const newRank=affinityRank(affinity);if(newRank>oldRank){circle.material.color.setHex(affinityColor[affinity]||0x7eeaff);burstParticles(player.position.clone().add(new THREE.Vector3(0,1.2,0)),affinityColor[affinity]||0x7eeaff,12,.09);toast('AFFINITY RANK UP',`${affinity} reached ${rankNames[newRank]} rank.`)}}
-      const after=skillRank(spell.id);if(after>before)toast('SKILL RANK UP',`${spell.name} reached ${rankNames[after]} rank.`);
+      if(spell.effect!=='passive')for(const affinity of requirements){
+        const passive=spellCatalog.find(item=>item.id===`${affinity}:passive`);
+        if(!passive||!spellAvailable(passive))continue;
+        const passiveBefore=skillRank(passive.id);
+        state.skillXp[passive.id]=(state.skillXp[passive.id]||0)+Math.max(1,Math.floor(amount*.15));
+        if(skillRank(passive.id)>=6&&!state.skillEvolutions[passive.id])registerSkillEvolution(passive);
+        if(skillRank(passive.id)>passiveBefore)state.mastery[passive.name]=state.skillXp[passive.id];
+      }
+      for(const affinity of requirements){const oldRank=affinityRank(affinity);state.affinityXp[affinity]=(state.affinityXp[affinity]||0)+Math.ceil(amount*.65);const newRank=affinityRank(affinity);if(newRank>oldRank){circle.material.color.setHex(affinityColor[affinity]||0x7eeaff);burstParticles(player.position.clone().add(new THREE.Vector3(0,1.2,0)),affinityColor[affinity]||0x7eeaff,12,.09);toast('AFFINITY RANK UP',`${affinity} reached ${rankNames[newRank]} rank.`)}}
+      const after=skillRank(spell.id);if(after>before)toast('MASTERY EVOLVED',`${spell.name} reached ${masteryStages[after]}.`);
+      if(after>=6&&!spell.id.startsWith('evolved:')&&!state.skillEvolutions[spell.id]){registerSkillEvolution(spell);toast('SKILL EVOLVED',`${spell.name} Ascendant added to your grimoire.`)}
       state.mastery[spell.name]=Math.min(100,(state.skillXp[spell.id]||0));
       if(state.kills>=10&&!state.achievements.includes('Slimebreaker'))state.achievements.push('Slimebreaker');
       saveProgress();if(document.getElementById('panel').style.display==='block')renderPanel();
     }
-    function spellAvailable(spell){return (spell.requirements||[spell.affinity]).every(name=>state.affinities.includes(name)&&affinityRank(name)>=spell.tier)}
+    function spellAvailable(spell){const rarityRequired=spell.tier>=5?5:spell.tier>=4?2:0;return (spell.requirements||[spell.affinity]).every(name=>state.affinities.includes(name)&&affinityRank(name)>=spell.tier&&rarityNames.indexOf(state.affinityRarity[name]||'Common')>=rarityRequired)}
     function treeBonus(name){return state.skillNodes.includes(name)}
     function castSpell(id){
       const spell=spellCatalog.find(item=>item.id===id);if(!spell||!spellAvailable(spell)){toast('Spell locked','Awaken its affinity and meet the required rank.');return}
-      if(spell.effect==='passive'){toast('Passive ability',`${spell.name} is active while its affinity is awakened.`);return}
+      if(spell.effect==='passive'){toast('Passive resonance',`${spell.affinity} resonance is automatic at C affinity rank; mastery improves its damage and mana bonuses.`);return}
       const now=performance.now()/1000,readyAt=state.cooldowns[id]||0;if(now<readyAt){toast('Cooling down',`${(readyAt-now).toFixed(1)} seconds remaining.`);return}
       if(state.mp<spell.mana){toast('Not enough mana',`This spell costs ${spell.mana} MP.`);return}
       const spellRange=spell.range+(spell.effect==='control'&&treeBonus('Spirit Covenant')?2:0),target=nearestEnemy(spellRange);if(['bolt','control','chain'].includes(spell.effect)&&!target){toast('No target in range',`${spellRange}m spell range.`);return}
       const cooldownBonus=(treeBonus('Sovereign Will') ? .92 : 1)*(spell.effect==='dash'&&treeBonus('Shadowstep') ? .85 : 1);
       state.mp-=spell.mana;state.cooldowns[id]=now+spell.cooldown*cooldownBonus;player.userData.attack=.26;
-      const mastery=skillRank(id),treeDamage=(spell.group==='Elemental'&&treeBonus('Elemental Scholar') ? .08 : 0)+(spell.group==='Hybrid'&&treeBonus('Hybrid Resonance') ? .12 : 0),power=spell.power*(1+mastery*.035+treeDamage);
+      const mastery=skillRank(id),treeDamage=(spell.group==='Elemental'&&treeBonus('Elemental Scholar') ? .08 : 0)+(spell.group==='Hybrid'&&treeBonus('Hybrid Resonance') ? .12 : 0),rarityDamage=(spell.requirements||[spell.affinity]).reduce((sum,name)=>sum+Math.max(0,rarityNames.indexOf(state.affinityRarity[name]||'Common'))*.025,0)/(spell.requirements||[spell.affinity]).length,power=spell.power*(1+mastery*.035+treeDamage+Math.min(.2,rarityDamage));
       if(spell.effect==='bolt')projectile(target,spell.color,power+state.level*1.5,spell.affinity,spell.status,()=>gainSpellXp(spell));
       else if(spell.effect==='burst'||spell.effect==='ultimate'){
         let hits=0;for(const enemy of enemies)if(enemy.alive&&enemy.g.position.distanceTo(player.position)<spell.radius){damageEnemy(enemy,power+state.level*2,spell.affinity,spell.status);hits++}
@@ -624,34 +747,36 @@
         damageEnemy(target,power+state.level,spell.affinity,spell.status,4+mastery*.3);gainSpellXp(spell);
       }else if(spell.effect==='chain'){
         const nearby=enemies.filter(enemy=>enemy.alive&&enemy.g.position.distanceTo(target.g.position)<spell.radius).slice(0,4);for(const enemy of nearby)damageEnemy(enemy,power+state.level,spell.affinity,spell.status);if(nearby.length)gainSpellXp(spell);
+      }else if(spell.effect==='summon'){
+        if(summons.length>=2){const old=summons.shift();scene.remove(old.mesh);old.mesh.geometry.dispose();old.mesh.material.dispose()}
+        const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(.4,1),new THREE.MeshBasicMaterial({color:spell.color}));scene.add(mesh);
+        summons.push({mesh,life:18,timer:.5,power,affinity:spell.affinity,status:spell.status,color:spell.color,phase:Math.random()*Math.PI*2});
+        burstParticles(player.position.clone().add(new THREE.Vector3(0,1.5,0)),spell.color,12,.08);gainSpellXp(spell);toast('Familiar summoned',`${spell.name} fights at your side for 18 seconds.`);
       }else if(spell.effect==='heal'){
         const healed=Math.min(state.maxHp-state.hp,(24+state.level*2+mastery*2)*(treeBonus('Sanctified Pulse')?1.15:1));state.hp+=healed;if(treeBonus('Living Current'))state.mp=Math.min(state.maxMp,state.mp+4);player.userData.regeneration=8;const negative=['burning','poison','curse','slow','paralysis'];for(const effect of negative)delete player.userData[effect];burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),spell.color,10,.08);gainSpellXp(spell);toast(spell.name,`Restored ${Math.round(healed)} HP.`);
       }
       ui();saveProgress();
     }
     function attemptAwakening(){
-      const first=state.awakenings.length===0;if(state.level<3||state.kills<3){toast('Trial incomplete','Reach level 3 and defeat 3 creatures first.');return}if(!first&&state.coins<25){toast('Trial fee required','A further awakening attempt costs 25 coins.');return}if(!first)state.coins-=25;
-      const buckets=[['Common',.60],['Rare',.25],['Legendary',.10],['Mythical',.04],['Divine',.01]];let roll=Math.random(),rarity=buckets.find(([,weight])=>(roll-=weight)<=0)?.[0]||'Common';
-      const raritySets={Rare:['Sand','Smoke','Beast','Insect','Phantom','Portal','Rune','Reflection','Copy','Sound','Blood'],Legendary:['Shadow','Death','Space','Time','Gravity','Holy','Divine','Celestial','Phoenix'],Mythical:['Reality','Black Hole','Chaos','Creation','Infinity','Origin','Absolute Zero','Fate'],Divine:['Holy','Divine','Radiance','Miracle','Origin']};
-      let pool=elements.map(item=>item.name).filter(name=>!state.affinities.includes(name));if(raritySets[rarity]){const matching=pool.filter(name=>raritySets[rarity].includes(name));if(matching.length)pool=matching;else rarity='Rare'}if(!pool.length){toast('Awakening complete','Every listed affinity has already been awakened.');return}
-      const affinity=pool[Math.floor(Math.random()*pool.length)];state.affinities.push(affinity);state.affinityXp[affinity]=0;state.awakenings.push(`${rarity} ${affinity}`);state.achievements.push(`Awakened ${affinity}`);
-      if(['Legendary','Mythical','Divine'].includes(rarity)){const specialTitles=['Shadow Monarch','Dragon Emperor','Phoenix Sovereign','Celestial Guardian','Void Walker','Time Keeper','World Tree Guardian','Divine Apostle','Chaos King','Eternal Frost Sovereign','Starborn','Abyssal Lord'];const title=specialTitles[Math.floor(Math.random()*specialTitles.length)];if(!state.titles.includes(title)){state.titles.push(title);state.achievements.push(`Rare title: ${title}`);state.rareForms[title]=affinity;registerRareForm(title,affinity)}}
+      const first=state.awakenings.length===0;if(state.level<3||state.kills<3){toast('Trial incomplete','Reach level 3 and defeat 3 creatures first.');return}if(!first&&state.coins<25){toast('Trial fee required','A further awakening attempt costs 25 coins.');return}
+      let roll=Math.random(),rarityIndex=rarityWeights.findIndex(weight=>(roll-=weight)<=0);if(rarityIndex<0)rarityIndex=0;const rarity=rarityNames[rarityIndex];
+      const hidden=new Set(['Fate','Origin','Infinity','Reality']);let pool=elements.map(item=>item.name).filter(name=>!state.affinities.includes(name)&&!hidden.has(name)&&rarityNames.indexOf(affinityRarityGate[name]||'Common')<=rarityIndex);
+      const exactTier=pool.filter(name=>rarityNames.indexOf(affinityRarityGate[name]||'Common')===rarityIndex);if(exactTier.length)pool=exactTier;
+      if(!pool.length){toast('Awakening complete','No undiscovered affinity remains at this rarity.');return}
+      const affinity=pool[Math.floor(Math.random()*pool.length)];if(!first)state.coins-=25;state.affinities.push(affinity);state.affinityXp[affinity]=0;state.affinityRarity[affinity]=rarity;state.awakenings.push(`${rarity} ${affinity}`);state.achievements.push(`Awakened ${affinity}`);
+      if(['Legendary','Mythical','Divine'].includes(rarity)){const title=rareTitleNames[Math.floor(Math.random()*rareTitleNames.length)];if(!state.titles.includes(title)){state.titles.push(title);state.achievements.push(`Rare title: ${title}`);state.rareForms[title]=affinity;registerRareForm(title,affinity)}}
       selectedCat=affinity;saveProgress();ui();renderPanel();toast(`${rarity} Awakening`,`${affinity} affinity unlocked.`);
     }
     function attemptSpecialAwakening(kind){
-      const trial=kind==='Hidden'?{level:8,kills:20,cost:75,affinities:['Fate','Destiny','Probability','Mirror','Adaptation']}:{level:12,kills:35,cost:150,affinities:['Void','Death','Black Hole','Absolute Zero','Corruption']};
+      const trial=kind==='Hidden'?{level:8,kills:20,cost:75,affinities:['Fate','Reality','Origin','Infinity','Psychic','Dream']}:{level:12,kills:35,cost:150,affinities:['Void','Death','Necromancy','Blood']};
       if(state.level<trial.level||state.kills<trial.kills||state.coins<trial.cost){toast(`${kind} trial incomplete`,`Requires level ${trial.level}, ${trial.kills} defeats, and ${trial.cost} coins.`);return}
       const pool=trial.affinities.filter(name=>!state.affinities.includes(name));if(!pool.length){toast(`${kind} trial complete`,'This path has already been fully awakened.');return}
-      const affinity=pool[Math.floor(Math.random()*pool.length)];state.coins-=trial.cost;state.affinities.push(affinity);state.affinityXp[affinity]=0;state.awakenings.push(`${kind} ${affinity}`);state.achievements.push(`${kind} affinity: ${affinity}`);selectedCat=affinity;saveProgress();ui();renderPanel();toast(`${kind.toUpperCase()} AWAKENING`,`${affinity} affinity unlocked.`);
-    }
-    function attemptRankExam(ranks,requiredLevel,requiredKills){
-      const current=Math.max(0,ranks.indexOf(state.hunterRank)),mastered=state.affinities.filter(name=>affinityRank(name)>=3).length;
-      if(current>=ranks.length-1){toast('Maximum hunter rank','You have reached Transcendent rank.');return}
-      if(state.level<requiredLevel||state.kills<requiredKills||mastered<Math.min(3,state.affinities.length)){toast('Exam requirements unmet',`Need level ${requiredLevel}, ${requiredKills} defeats, and affinity rank C mastery.`);return}
-      state.hunterRank=ranks[current+1];state.examPassed.push(state.hunterRank);state.achievements.push(`${state.hunterRank} Hunter promotion`);saveProgress();renderPanel();ui();toast('PROMOTION PASSED',`Hunter rank ${state.hunterRank} achieved.`);
+      const affinity=pool[Math.floor(Math.random()*pool.length)],rarity=affinity==='Origin'||affinity==='Infinity'?'Origin':affinity==='Reality'||affinity==='Fate'?'Transcendent':kind==='Hidden'?'Mythical':'Ancient';state.coins-=trial.cost;state.affinities.push(affinity);state.affinityXp[affinity]=0;state.affinityRarity[affinity]=rarity;state.awakenings.push(`${kind} ${affinity}`);state.achievements.push(`${kind} affinity: ${affinity}`);selectedCat=affinity;saveProgress();ui();renderPanel();toast(`${kind.toUpperCase()} AWAKENING`,`${rarity} ${affinity} affinity unlocked.`);
     }
     document.getElementById('menuBtn').onclick=openPanel;
     document.getElementById('close').onclick=()=>document.getElementById('panel').style.display='none';
+    const trialInteractButton=document.getElementById('trialInteract');
+    trialInteractButton.onclick=interactTrial;
 
     const keys={};
     addEventListener('keydown',e=>{
@@ -659,6 +784,7 @@
       if(['1','2','3'].includes(e.key))cast(+e.key);
       if(e.key===' ') {e.preventDefault();dodge()}
       if(e.key.toLowerCase()==='j')meleeAttack();
+      if(e.key.toLowerCase()==='e'&&!e.repeat)interactTrial();
     });
     addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
@@ -685,13 +811,81 @@
       player.userData.attack=.34;
       let count=0;
       for(const e of enemies)if(e.alive&&e.g.position.distanceTo(player.position)<2.1){
-        damageEnemy(e,12+state.level*2);count++;
+        damageEnemy(e,12+state.level*2+state.attributes.strength*2);count++;
       }
       burstParticles(player.position.clone().add(new THREE.Vector3(0,.8,1)),0xbaf4ff,count?12:5,.06);
+    }
+    function buildTrialBoss(enemy,trialLevel,color,trialId,affinity=enemy.affinity){
+      enemy.isTrialBoss=true;enemy.trialId=trialId;enemy.affinity=affinity;enemy.g.scale.setScalar(1.75);enemy.hp=enemy.max=120+trialLevel*24;
+      enemy.g.userData.body.material.color.setHex(color);enemy.g.userData.body.material.emissive.setHex(color);enemy.g.userData.body.material.emissiveIntensity=.75;
+      const crown=new THREE.Mesh(new THREE.TorusGeometry(.68,.09,7,18),new THREE.MeshBasicMaterial({color}));crown.position.y=2.35;enemy.g.add(crown);
+      burstParticles(enemy.g.position.clone().add(new THREE.Vector3(0,1.5,0)),color,24,.12);
+    }
+    function startSiteTrial(site){
+      if(state.completedTrials.includes(site.id)){toast('Trial cleared',`${site.name} has already yielded its awakening.`);return}
+      if(state.level<site.level){toast('Trial sealed',`${site.name} requires level ${site.level}.`);return}
+      if(state.activeTrial){toast('Trial in progress','Defeat the active trial guardian first.');return}
+      state.activeTrial={type:'magic',id:site.id,name:site.name};spawnSlime(site.position.x+3,site.position.z+3,2);
+      buildTrialBoss(enemies[enemies.length-1],site.level,site.color,site.id,site.affinities[0]);saveProgress();toast(`${site.name} awakens`,'Defeat its guardian to claim the affinity.');
+    }
+    function interactTrial(){
+      const site=trialSites.filter(item=>item.position.distanceTo(player.position)<13).sort((a,b)=>a.position.distanceTo(player.position)-b.position.distanceTo(player.position))[0];
+      if(!site){toast('No trial nearby','Explore the marked realm sites to begin an awakening trial.');return}
+      startSiteTrial(site);
+    }
+    function startRankExam(ranks,requiredLevel,requiredKills){
+      const current=Math.max(0,ranks.indexOf(state.hunterRank)),mastered=state.affinities.filter(name=>affinityRank(name)>=3).length;
+      if(current>=ranks.length-1){toast('Maximum hunter rank','You have reached Transcendent rank.');return}
+      if(state.level<requiredLevel||state.kills<requiredKills||mastered<Math.min(3,state.affinities.length)){toast('Exam requirements unmet',`Need level ${requiredLevel}, ${requiredKills} defeats, and affinity rank C mastery.`);return}
+      if(state.activeTrial){toast('Trial in progress','Finish the active guardian before taking another exam.');return}
+      const next=ranks[current+1];state.activeTrial={type:'rank',id:`rank-${next}`,rank:next};spawnSlime(player.position.x+4,player.position.z+3,1);
+      buildTrialBoss(enemies[enemies.length-1],current+3,0xffd477,`rank-${next}`,state.affinities[0]);saveProgress();toast(`${next} Rank Examination`,'Defeat the examiner to earn your promotion.');
+    }
+    function claimRankContract(rank){
+      const rankIndex=hunterRanks.indexOf(rank),target=3+rankIndex*2;
+      if(rankIndex<0||rankIndex>hunterRanks.indexOf(state.hunterRank)||state.rankContractsClaimed.includes(rank)||(state.contractKills[rank]||0)<target)return;
+      state.rankContractsClaimed.push(rank);state.coins+=15+rankIndex*5;
+      grantPlayerXp(15+rankIndex*5);saveProgress();ui();renderPanel();
+      toast('Guild contract complete',`${rank} · +${15+rankIndex*5} coins · +${15+rankIndex*5} XP`);
+    }
+    function grantPlayerXp(amount){
+      if(!Number.isFinite(amount)||amount<=0)return;
+      state.xp+=Math.floor(amount);
+      while(state.xp>=100){
+        state.xp-=100;state.level++;state.skillPoints++;state.attributePoints+=2;
+        state.maxHp+=10;state.maxMp+=8;state.hp=state.maxHp;state.mp=state.maxMp;
+        toast('LEVEL UP!',`Level ${state.level} · +1 skill point · +2 attribute points.`);
+      }
+    }
+    function completeTrialReward(enemy){
+      const trial=state.activeTrial;if(!trial||trial.id!==enemy.trialId)return;
+      if(trial.type==='magic'){
+        if(state.completedTrials.includes(trial.id)){state.activeTrial=null;return}
+        const site=trialSites.find(item=>item.id===trial.id);if(!site){state.activeTrial=null;return}
+        const affinity=site.affinities.find(name=>!state.affinities.includes(name));state.completedTrials.push(site.id);
+        if(affinity){state.affinities.push(affinity);state.affinityXp[affinity]=0;state.affinityRarity[affinity]=site.rarity;state.awakenings.push(`${site.rarity} ${affinity} · ${site.name}`);state.achievements.push(`Trial cleared: ${site.name}`);toast(`${site.rarity} Awakening`,`${affinity} discovered at ${site.name}.`)}
+        else{state.coins+=20;toast('Trial mastered','Affinity already known; +20 coins and +50 affinity mastery.');const known=site.affinities[0];state.affinityXp[known]=(state.affinityXp[known]||0)+50}
+      }else if(trial.type==='rank'){
+        const index=hunterRanks.indexOf(trial.rank);if(index!==hunterRanks.indexOf(state.hunterRank)+1){state.activeTrial=null;return}
+        state.hunterRank=trial.rank;if(!state.examPassed.includes(trial.rank))state.examPassed.push(trial.rank);
+        const title=`${trial.rank} Rank Vanguard`;if(!state.titles.includes(title))state.titles.push(title);
+        if(!state.achievements.includes(`${trial.rank} Hunter promotion`))state.achievements.push(`${trial.rank} Hunter promotion`);
+        state.coins+=20+index*8;state.skillPoints++;state.maxHp+=4;state.maxMp+=4;state.hp=Math.min(state.maxHp,state.hp+20);state.mp=Math.min(state.maxMp,state.mp+20);
+        toast('PROMOTION PASSED',`${trial.rank} rank earned · +1 skill point · +${20+index*8} coins.`);
+      }
+      state.activeTrial=null;saveProgress();ui();if(document.getElementById('panel').style.display==='block')renderPanel();
     }
     function damageEnemy(e,dmg,element='Arcane',status=null,statusDuration=2){
       if(!e.alive)return;
       const critical=Math.random()<.08;if(critical)dmg*=1.5;
+      const passiveBonus=state.affinities.reduce((bonus,name)=>{
+        if(affinityRank(name)<3)return bonus;
+        return bonus+.0125+skillRank(`${name}:passive`)*.002;
+      },0);
+      dmg*=1+Math.min(.2,passiveBonus);
+      const matchup=affinityProfiles[element];
+      if(matchup?.strength===e.affinity)dmg*=1.25;
+      if(matchup?.weakness===e.affinity)dmg*=.8;
       const weaknesses=[['Fire','Light','Lightning'],['Lightning','Earth','Poison'],['Ice','Water','Wind']],resistances=[['Water','Ice'],['Water','Nature'],['Fire','Earth']];
       if(weaknesses[e.variant]?.includes(element))dmg*=1.35;
       if(resistances[e.variant]?.includes(element))dmg*=.72;
@@ -700,12 +894,12 @@
       if(critical)toast('CRITICAL HIT',`${Math.round(dmg)} damage`);
       burstParticles(e.g.position.clone().add(new THREE.Vector3(0,1,0)),affinityColor[element]||0xffb66d,5,.075);
       if(e.hp<=0){
-        e.alive=false;scene.remove(e.g);state.xp+=35;state.coins+=4;state.kills++;if(treeBonus('Umbral Harvest'))state.mp=Math.min(state.maxMp,state.mp+5);
-        while(state.xp>=100){state.xp-=100;state.level++;state.skillPoints++;state.maxHp+=10;state.maxMp+=8;state.hp=state.maxHp;state.mp=state.maxMp;toast('LEVEL UP!',`Level ${state.level} · +1 skill point.`)}
+        e.alive=false;scene.remove(e.g);grantPlayerXp(35);state.coins+=4;state.kills++;state.contractKills[state.hunterRank]=(state.contractKills[state.hunterRank]||0)+1;if(treeBonus('Umbral Harvest'))state.mp=Math.min(state.maxMp,state.mp+5);
+        if(e.isTrialBoss)completeTrialReward(e);
         if(state.kills===1)state.achievements.push('First victory');
         if(state.kills>=10&&!state.achievements.includes('Slimebreaker'))state.achievements.push('Slimebreaker');
         if(state.kills>=25&&!state.achievements.includes('Wilds Warden'))state.achievements.push('Wilds Warden');
-        if(state.xp<65)toast('Creature defeated','+35 XP · +4 coins');
+        if(!e.isTrialBoss&&state.xp<65)toast('Creature defeated','+35 XP · +4 coins');
         saveProgress();ui();
       }
     }
@@ -765,7 +959,7 @@
       const iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;
       const v=new THREE.Vector3(ix,0,iz);
       if(v.length()>1)v.normalize();
-      let speed=keys.shift||Math.hypot(joy.x,joy.y)>.78?12:8;
+      let speed=(keys.shift||Math.hypot(joy.x,joy.y)>.78?12:8)+state.attributes.agility*.12;
       if(player.userData.dodge>0){speed=18;player.userData.dodge-=dt}
       player.position.addScaledVector(v,speed*dt);
       player.position.x=THREE.MathUtils.clamp(player.position.x,-165,165);
@@ -774,6 +968,10 @@
       if(!discoveredShrine&&player.position.distanceTo(ruin.position)<9){discoveredShrine=true;toast('Aether Shrine discovered','An ancient landmark rests in the wilds.')}
       if(!discoveredVillage&&player.position.distanceTo(village.position)<15){discoveredVillage=true;toast('Settlement discovered','A distant village marks this valley.')}
       for(const site of landmarkLocations)if(!site.found&&player.position.distanceTo(site.position)<11){site.found=true;toast(site.name,'A new place has been added to your map of the wilds.')}
+      const nearbyTrial=trialSites.filter(site=>site.position.distanceTo(player.position)<13).sort((a,b)=>a.position.distanceTo(player.position)-b.position.distanceTo(player.position))[0];
+      if(state.activeTrial){const boss=enemies.find(enemy=>enemy.isTrialBoss&&enemy.alive&&enemy.trialId===state.activeTrial.id);document.getElementById('hint').textContent=boss?`${state.activeTrial.name||state.activeTrial.rank} guardian · ${Math.ceil(boss.hp)}/${boss.max} HP`:'Trial guardian defeated';trialInteractButton.style.display='none'}
+      else if(nearbyTrial){document.getElementById('hint').textContent=`${nearbyTrial.name} · Level ${nearbyTrial.level} · Press E or tap to challenge`;trialInteractButton.textContent=state.completedTrials.includes(nearbyTrial.id)?'Trial Cleared':'Begin Trial';trialInteractButton.disabled=state.completedTrials.includes(nearbyTrial.id)||state.level<nearbyTrial.level;trialInteractButton.style.display='block'}
+      else{document.getElementById('hint').textContent='Explore the wilds. Discover your next power.';trialInteractButton.style.display='none'}
       const moving=v.lengthSq()>.01;
       if(moving)player.rotation.y=Math.atan2(v.x,v.z);
 
@@ -836,7 +1034,7 @@
           e.g.position.y=terrainHeight(e.g.position.x,e.g.position.z);
           e.g.rotation.y=Math.atan2(dir.x,dir.z);
           if(d<1.65&&Math.random()<dt*.55*(e.effects.blindness ? .35 : 1)){
-            const mitigation=state.buffs.ward>0?.35:1;
+            const mitigation=(state.buffs.ward>0?.35:1)*Math.max(.65,1-state.attributes.vitality*.015);
             state.hp=Math.max(0,state.hp-5*mitigation*(treeBonus('Iron Resolve')?.94:1));ui();
             if(state.hp<=0){state.hp=state.maxHp;player.position.set(0,terrainHeight(0,0),0);toast('You were rescued','You awaken at the starting shrine.')}
           }
@@ -847,6 +1045,12 @@
         e.g.userData.body.scale.x=1-Math.sin(elapsedWorld*3+phase)*.025;
         if(e.hit>0){e.hit-=dt;e.g.scale.setScalar(1.12)}else e.g.scale.lerp(new THREE.Vector3(1,1,1),.2);
       }
+      for(let i=summons.length-1;i>=0;i--){
+        const familiar=summons[i];familiar.life-=dt;familiar.timer-=dt;
+        const angle=elapsedWorld*1.1+familiar.phase;familiar.mesh.position.set(player.position.x+Math.cos(angle)*1.5,player.position.y+1.6+Math.sin(elapsedWorld*3+familiar.phase)*.18,player.position.z+Math.sin(angle)*1.5);
+        if(familiar.timer<=0){const target=nearestEnemy(9);if(target){damageEnemy(target,familiar.power+state.level,familiar.affinity,familiar.status);burstParticles(target.g.position.clone().add(new THREE.Vector3(0,1,0)),familiar.color,4,.06)}familiar.timer=1.6}
+        if(familiar.life<=0){scene.remove(familiar.mesh);familiar.mesh.geometry.dispose();familiar.mesh.material.dispose();summons.splice(i,1)}
+      }
       for(let i=shots.length-1;i>=0;i--)if(shots[i](dt))shots.splice(i,1);
       for(let i=particles.length-1;i>=0;i--){
         const p=particles[i];p.life-=dt;p.m.position.addScaledVector(p.v,dt);p.v.y-=5*dt;p.m.material.opacity=Math.max(0,p.life);
@@ -855,8 +1059,8 @@
       state.buffs.ward=Math.max(0,state.buffs.ward-dt);
       if(player.userData.regeneration>0){state.hp=Math.min(state.maxHp,state.hp+dt*2);player.userData.regeneration=Math.max(0,player.userData.regeneration-dt)}
       if(state.buffs.transformation>0){state.buffs.transformation=Math.max(0,state.buffs.transformation-dt);if(state.buffs.transformation===0){player.scale.setScalar(1);circle.material.color.setHex(0x7eeaff)}}
-      const passiveBonus=state.affinities.length ? .35 : 0;
-      state.mp=Math.min(state.maxMp,state.mp+dt*(4+passiveBonus));
+      const passiveRegeneration=state.affinities.reduce((bonus,name)=>affinityRank(name)>=3?bonus+.05+skillRank(`${name}:passive`)*.01:bonus,0);
+      state.mp=Math.min(state.maxMp,state.mp+dt*(4+.35+passiveRegeneration));
       if(Math.floor(elapsedWorld/5)!==Math.floor((elapsedWorld-dt)/5))saveProgress();
       if(Math.floor(elapsedWorld*2)!==Math.floor((elapsedWorld-dt)*2))ui();
       document.getElementById('coords').textContent=`X: ${player.position.x.toFixed(0)} · Z: ${player.position.z.toFixed(0)}`;
