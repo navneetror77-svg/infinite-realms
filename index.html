@@ -15,10 +15,11 @@
     .actions{position:absolute;right:14px;bottom:18px;display:flex;gap:9px;align-items:end;pointer-events:auto}.action{width:58px;height:58px;border-radius:50%;border:1px solid #b8dfff66;background:linear-gradient(145deg,#1a4263dd,#101a2ddd);color:white;font-weight:800;box-shadow:0 5px 18px #0007;touch-action:none}.action small{display:block;font-size:9px;color:#b6d5ee;font-weight:500}.action.primary{width:70px;height:70px;border-color:#8ceaffaa;background:linear-gradient(145deg,#087fa4,#172b54)}
     #joystick{position:absolute;left:22px;bottom:24px;width:116px;height:116px;border-radius:50%;background:#06132377;border:1px solid #a9d7ff55;pointer-events:auto;touch-action:none}#stick{position:absolute;width:48px;height:48px;left:33px;top:33px;border-radius:50%;background:#9edfff88;border:1px solid #d5f4ff;box-shadow:0 3px 14px #0008}
     #menuBtn{position:absolute;right:12px;top:102px;pointer-events:auto;padding:9px 13px;color:#eaf7ff;background:var(--glass);border:1px solid var(--line);border-radius:10px;font-weight:700}
-    #panel{position:fixed;display:none;inset:5% 4%;max-width:900px;margin:auto;background:rgba(8,15,29,.96);border:1px solid #8dcfff55;border-radius:18px;z-index:5;padding:18px;overflow:auto;box-shadow:0 20px 80px #000b}#panel h2{margin:0 0 5px;color:var(--cyan);letter-spacing:1px}#panel p{color:var(--muted);font-size:13px}#close{float:right;background:#263b54;border:1px solid #6e9cbe;color:white;border-radius:9px;padding:7px 12px}
+    #panel{position:fixed;display:none;inset:3% 3%;max-width:1040px;margin:auto;background:rgba(8,15,29,.97);border:1px solid #8dcfff55;border-radius:12px;z-index:5;padding:16px;overflow:auto;box-shadow:0 20px 80px #000b;pointer-events:auto}#panel h2{margin:0 0 5px;color:var(--cyan);letter-spacing:1px}#panel p{color:var(--muted);font-size:13px}#close{float:right;background:#263b54;border:1px solid #6e9cbe;color:white;border-radius:7px;padding:7px 12px}
     .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:#17263a;color:#d9eaff;border-radius:9px;padding:8px 11px}.tab.active{background:#15506b;border-color:#74ddff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}.skill{border:1px solid #52718d66;background:linear-gradient(145deg,#17283e,#101b2d);padding:11px;border-radius:12px;min-height:108px}.skill strong{display:block;color:#fff;font-size:13px}.skill em{font-style:normal;color:var(--cyan);font-size:10px}.skill p{font-size:11px;line-height:1.35;margin:7px 0;color:#b7c9dc}.skill button{background:#1c6681;border:0;color:white;border-radius:7px;padding:6px 9px;font-size:10px}.skill button:disabled{background:#354456;color:#9ba9b8}
     .toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:#071322ef;border:1px solid #80dfff88;border-radius:14px;padding:13px 18px;text-align:center;display:none;min-width:210px}.toast b{color:var(--gold)}
-    @media(max-width:650px){.top{width:220px}.right{top:12px}.hint{top:151px;font-size:10px}.bottomleft{display:none}.actions{right:10px;bottom:18px;width:156px;flex-wrap:wrap;justify-content:flex-end;gap:5px}.action{width:49px;height:49px;font-size:10px}.action.primary{width:61px;height:61px}#joystick{width:104px;height:104px;left:14px;bottom:20px}#stick{left:28px;top:28px}#menuBtn{top:110px}.right{font-size:10px}}
+    .progress-summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;color:#d4e4f2;font-size:12px}.progress-summary span,.progress-box{border:1px solid #52718d66;background:#101d2d;padding:8px 10px;border-radius:7px}.progress-box{margin:8px 0;color:#c5d6e5;font-size:12px}.progress-box strong{color:var(--gold)}.filter-row{display:flex;gap:6px;overflow-x:auto;padding:3px 0}.tab{white-space:nowrap;touch-action:manipulation}.skill button{margin:2px 3px 0 0;touch-action:manipulation}.rankbar{height:5px;background:#26364a;margin-top:6px;border-radius:5px;overflow:hidden}.rankbar i{display:block;height:100%;background:#7de3ff}.locked-note{color:#ffcb78!important}
+    @media(max-width:650px){.top{width:220px}.right{top:12px}.hint{top:151px;font-size:10px}.bottomleft{display:none}.actions{right:10px;bottom:18px;width:156px;flex-wrap:wrap;justify-content:flex-end;gap:5px}.action{width:49px;height:49px;font-size:10px}.action.primary{width:61px;height:61px}#joystick{width:104px;height:104px;left:14px;bottom:20px}#stick{left:28px;top:28px}#menuBtn{top:110px}.right{font-size:10px}#panel{inset:2% 2%;padding:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.skill{padding:9px}}
   </style>
 </head>
 <body>
@@ -45,8 +46,8 @@
     <div class="toast" id="toast"></div>
   </div>
   <div id="panel">
-    <button id="close">CLOSE ✕</button><h2>CHARACTER &amp; ABILITIES</h2>
-    <p>Build your own path. Skills gain mastery through use; this prototype includes a starter set and a catalogue ready to expand.</p>
+    <button id="close">CLOSE ✕</button><h2>CHARACTER &amp; REALM CODEX</h2>
+    <p id="panelIntro">Your affinities, spell mastery, awakening paths, and hunter progression.</p>
     <div id="profile"></div><div class="tabs" id="tabs"></div><div class="grid" id="skills"></div>
   </div>
   <script type="module">
@@ -55,75 +56,116 @@
     const mount=document.getElementById('game');
     const scene=new THREE.Scene();
     scene.background=new THREE.Color(0x91bdd8);
-    scene.fog=new THREE.FogExp2(0x91b7c7,.0068);
+    scene.fog=new THREE.FogExp2(0x91b7c7,.0042);
 
-    const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,260);
-    const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,460);
+    const renderer=new THREE.WebGLRenderer({antialias:innerWidth>=700,powerPreference:'high-performance'});
     renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.2:1.6));
     renderer.setSize(innerWidth,innerHeight);
-    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.enabled=innerWidth>=700;
     renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure=1.05;
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xd9f4ff,0x3d573e,2.15));
+    const ambientLight=new THREE.HemisphereLight(0xd9f4ff,0x3d573e,2.15);scene.add(ambientLight);
     const sun=new THREE.DirectionalLight(0xffe7bd,2.8);
     sun.position.set(-28,45,24);sun.castShadow=true;
-    sun.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);
-    sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;
+    sun.shadow.mapSize.set(innerWidth<700?512:1536,innerWidth<700?512:1536);
+    sun.shadow.camera.left=-72;sun.shadow.camera.right=72;sun.shadow.camera.top=72;sun.shadow.camera.bottom=-72;sun.shadow.camera.far=190;sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.bias=-0.00008;scene.add(sun);
 
     const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-    const terrainHeight=(x,z)=>Math.sin(x*.075)*.65+Math.cos(z*.09)*.55+Math.sin((x+z)*.035)*.6+Math.sin(x*.19-z*.13)*.18+Math.cos(z*.27+x*.11)*.1;
+    const riverCenter=z=>30+Math.sin((z+8)*.038)*11+Math.sin(z*.09)*2.5;
+    const peak=(x,z,cx,cz,rise,spread)=>rise*Math.exp(-((x-cx)**2+(z-cz)**2)/(spread*spread));
+    const terrainHeight=(x,z)=>{
+      const rolling=Math.sin(x*.075)*1.5+Math.cos(z*.09)*1.25+Math.sin((x+z)*.035)*1.8+Math.sin(x*.19-z*.13)*.42+Math.cos(z*.27+x*.11)*.25;
+      const ridge=7*Math.exp(-(((x+84)/24)**2))*(0.72+0.28*Math.sin(z*.055));
+      const peaks=peak(x,z,88,-105,25,32)+peak(x,z,-116,54,22,34)+peak(x,z,14,145,27,38)+peak(x,z,125,104,19,30);
+      const valley=-2.2*Math.exp(-(((x-riverCenter(z))/10)**2));
+      const basin=-1.45*Math.exp(-((x+38)**2/190+(z-38)**2/145));
+      return rolling+ridge+peaks+valley+basin;
+    };
 
-    const groundMat=new THREE.MeshStandardMaterial({color:0x557b50,roughness:.92,metalness:0});
-    const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240,64,64),groundMat);
+    const groundMat=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.96,metalness:0});
+    const worldSize=360,worldSegments=120;
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(worldSize,worldSize,worldSegments,worldSegments),groundMat);
     ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
     const pos=ground.geometry.attributes.position;
-    for(let i=0;i<pos.count;i++){const x=pos.getX(i),localY=pos.getY(i);pos.setZ(i,terrainHeight(x,-localY))}
+    const terrainColors=new Float32Array(pos.count*3);
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),z=-pos.getY(i),height=terrainHeight(x,z);
+      pos.setZ(i,height);
+      const shade=height>13?new THREE.Color(0x898c83):height>8?new THREE.Color(0x74836d):height< -1?new THREE.Color(0x466844):new THREE.Color(0x62864d);
+      const variation=.94+((Math.sin(x*.31+z*.18)+Math.cos(z*.24-x*.12))*.025);
+      terrainColors[i*3]=shade.r*variation;terrainColors[i*3+1]=shade.g*variation;terrainColors[i*3+2]=shade.b*variation;
+    }
+    ground.geometry.setAttribute('color',new THREE.BufferAttribute(terrainColors,3));
     ground.geometry.computeVertexNormals();scene.add(ground);
 
     // Anime sky dome with soft bands
-    const sky=new THREE.Mesh(new THREE.SphereGeometry(210,32,16),new THREE.ShaderMaterial({
+    const skyUniforms={top:{value:new THREE.Color(0x397fb0)},bottom:{value:new THREE.Color(0xf1dab1)}};
+    const sky=new THREE.Mesh(new THREE.SphereGeometry(520,32,16),new THREE.ShaderMaterial({
       side:THREE.BackSide,depthWrite:false,
-      uniforms:{top:{value:new THREE.Color(0x397fb0)},bottom:{value:new THREE.Color(0xf1dab1)}},
+      uniforms:skyUniforms,
       vertexShader:'varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
       fragmentShader:'uniform vec3 top;uniform vec3 bottom;varying vec3 vPos;void main(){float h=clamp(normalize(vPos).y*.5+.5,0.0,1.0);gl_FragColor=vec4(mix(bottom,top,pow(h,.65)),1.0);}'
     }));
     scene.add(sky);
 
+    const cloudMaterial=new THREE.MeshStandardMaterial({color:0xf4f5ea,roughness:1,transparent:true,opacity:.62,depthWrite:false});
+    const cloudGeometry=new THREE.SphereGeometry(1,8,6),clouds=[];
+    for(let i=0;i<8;i++){
+      const cloud=new THREE.Group();
+      for(let puff=0;puff<4;puff++){
+        const mesh=new THREE.Mesh(cloudGeometry,cloudMaterial);
+        mesh.position.set((puff-1.5)*2.5,Math.sin(puff*2)*.5,(puff%2)*1.6);
+        mesh.scale.set(3.2+Math.random()*1.8,1.3+Math.random()*.7,1.8+Math.random());cloud.add(mesh);
+      }
+      cloud.position.set((Math.random()-.5)*340,38+Math.random()*24,(Math.random()-.5)*340);
+      cloud.userData.speed=1.1+Math.random()*1.3;clouds.push(cloud);scene.add(cloud);
+    }
+
     // Distant stylized mountain ranges
     const mountainMat=new THREE.MeshStandardMaterial({color:0x667b78,roughness:1,flatShading:true});
-    for(let i=0;i<18;i++){
-      const a=i/18*Math.PI*2,r=112+Math.random()*18;
-      const h=18+Math.random()*18;
-      const mountain=new THREE.Mesh(new THREE.ConeGeometry(13+Math.random()*8,h,7),mountainMat);
+    for(let i=0;i<32;i++){
+      const a=i/32*Math.PI*2,r=224+Math.random()*35;
+      const h=30+Math.random()*42;
+      const mountain=new THREE.Mesh(new THREE.ConeGeometry(20+Math.random()*18,h,7),mountainMat);
       mountain.position.set(Math.cos(a)*r,h*.35,Math.sin(a)*r);
       mountain.rotation.y=Math.random();scene.add(mountain);
     }
 
-    // Trees with forked trunks, layered crowns and seasonal variation
+    // Three instanced tree silhouettes keep the expanded forest inexpensive to render.
     const trunkMat=mat(0x5a4230,.95),crownMats=[mat(0x27634a,.9),mat(0x347850,.88),mat(0x4b8856,.88)];
-    function tree(x,z,s=1){
-      const g=new THREE.Group();
-      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13*s,.24*s,2.2*s,7),trunkMat);
-      trunk.position.y=1.1*s;trunk.castShadow=true;g.add(trunk);
-      for(let j=0;j<3;j++){
-        const crown=new THREE.Mesh(new THREE.IcosahedronGeometry((1.05-j*.13)*s,1),crownMats[(j+Math.abs(Math.round(x)))%3]);
-        crown.position.set((j===1?.28*s:0),(2.05+j*.48)*s,(j===2?.18*s:0));
-        crown.scale.y=.78;crown.castShadow=true;crown.receiveShadow=true;g.add(crown);
-      }
-      g.position.set(x,terrainHeight(x,z),z);g.rotation.y=Math.random()*Math.PI;scene.add(g);
+    const forest=[[],[],[]],treeCount=innerWidth<700?190:300;
+    for(let i=0;i<treeCount;i++){
+      const a=Math.random()*Math.PI*2,r=14+Math.random()*148,x=Math.cos(a)*r,z=Math.sin(a)*r;
+      if(Math.hypot(x+78,z+72)<23)continue;
+      forest[Math.floor(Math.random()*3)].push({x,z,s:.72+Math.random()*1.05,y:terrainHeight(x,z),rot:Math.random()*Math.PI*2});
     }
-    for(let i=0;i<105;i++){
-      const a=Math.random()*Math.PI*2,r=13+Math.random()*88,x=Math.cos(a)*r,z=Math.sin(a)*r;
-      tree(x,z,.72+Math.random()*1.05);
-    }
+    const setInstance=(mesh,index,x,y,z,sx,sy,sz,rot=0)=>{
+      const obj=new THREE.Object3D();obj.position.set(x,y,z);obj.rotation.y=rot;obj.scale.set(sx,sy,sz);obj.updateMatrix();mesh.setMatrixAt(index,obj.matrix);
+    };
+    const broadTrees=forest[0],pineTrees=forest[1],blossomTrees=forest[2];
+    const trunkMeshes=forest.map(group=>new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.25,2.25,7),trunkMat,group.length));
+    forest.forEach((group,species)=>{
+      const trunkMesh=trunkMeshes[species];
+      group.forEach((t,i)=>setInstance(trunkMesh,i,t.x,t.y+1.12*t.s,t.z,.8*t.s,t.s,.8*t.s,t.rot));
+      trunkMesh.castShadow=true;scene.add(trunkMesh);
+    });
+    const broadCrowns=[0,1,2].map((layer)=>new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),crownMats[layer],broadTrees.length));
+    broadTrees.forEach((t,i)=>broadCrowns.forEach((mesh,layer)=>setInstance(mesh,i,t.x+(layer===1?.28*t.s:0),t.y+(2.05+layer*.48)*t.s,t.z+(layer===2?.18*t.s:0),(1.05-layer*.13)*t.s,(1.05-layer*.13)*t.s*.78,(1.05-layer*.13)*t.s,t.rot)));
+    broadCrowns.forEach(mesh=>{mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh)});
+    const pineCrowns=[0,1].map(layer=>new THREE.InstancedMesh(new THREE.ConeGeometry(1,1.55,7),crownMats[(layer+1)%3],pineTrees.length));
+    pineTrees.forEach((t,i)=>pineCrowns.forEach((mesh,layer)=>setInstance(mesh,i,t.x,t.y+(1.75+layer*.78)*t.s,t.z,(1.05-layer*.22)*t.s,.9*t.s,(1.05-layer*.22)*t.s,t.rot)));
+    pineCrowns.forEach(mesh=>{mesh.castShadow=true;scene.add(mesh)});
+    const blossomCanopies=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.15,1),mat(0xd77b9c,.84),blossomTrees.length);
+    blossomTrees.forEach((t,i)=>setInstance(blossomCanopies,i,t.x,t.y+2.55*t.s,t.z,1.05*t.s,.86*t.s,1.05*t.s,t.rot));
+    blossomCanopies.castShadow=true;scene.add(blossomCanopies);
 
     // A shallow winding river and small crossing make the valley feel explorable.
-    const riverCenter=z=>30+Math.sin((z+8)*.038)*11+Math.sin(z*.09)*2.5;
     const riverVertices=[],riverIndices=[],riverSegments=180;
     for(let i=0;i<=riverSegments;i++){
       const z=-104+i/riverSegments*208;
@@ -143,6 +185,15 @@
     riverGeometry.setIndex(riverIndices);riverGeometry.computeVertexNormals();
     const riverMaterial=new THREE.MeshStandardMaterial({color:0x50c4dc,roughness:.2,metalness:.22,transparent:true,opacity:.76,emissive:0x0b4352,emissiveIntensity:.3,side:THREE.DoubleSide,depthWrite:false});
     const river=new THREE.Mesh(riverGeometry,riverMaterial);river.receiveShadow=false;scene.add(river);
+    const riverBaseY=Float32Array.from(riverGeometry.attributes.position.array.filter((_,i)=>i%3===1));
+    const lakeX=-38,lakeZ=38,lakeY=terrainHeight(lakeX,lakeZ)+.82;
+    const lake=new THREE.Mesh(new THREE.CircleGeometry(9.5,32),riverMaterial);
+    lake.rotation.x=-Math.PI/2;lake.position.set(lakeX,lakeY,lakeZ);scene.add(lake);
+    const waterfallMaterial=new THREE.MeshStandardMaterial({color:0x8beaff,roughness:.18,metalness:.1,transparent:true,opacity:.78,emissive:0x167ca1,emissiveIntensity:.65,side:THREE.DoubleSide,depthWrite:false});
+    const waterfall=new THREE.Mesh(new THREE.PlaneGeometry(4.2,3.5,1,8),waterfallMaterial);
+    waterfall.position.set(lakeX+7.2,lakeY+1.62,lakeZ-1.6);scene.add(waterfall);
+    const waterfallLip=new THREE.Mesh(new THREE.DodecahedronGeometry(2.5,0),mat(0x718087,.95));
+    waterfallLip.position.set(lakeX+7.1,lakeY+3.05,lakeZ-2.2);waterfallLip.scale.set(1.7,.45,.8);waterfallLip.castShadow=true;scene.add(waterfallLip);
 
     const bridge=new THREE.Group(),bridgeX=riverCenter(12),bridgeY=terrainHeight(bridgeX,12)+.48;
     const bridgeWood=mat(0x795b3e,.9),bridgeRope=mat(0xb8a27a,.95);
@@ -161,12 +212,12 @@
     scene.add(bridge);
 
     // Small wildflowers add color without introducing per-frame scene work.
-    const flowerCount=150,flowerStem=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.028,.28,4),mat(0x558a4c,.9),flowerCount);
+    const flowerCount=innerWidth<700?180:420,flowerStem=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.028,.28,4),mat(0x558a4c,.9),flowerCount);
     const flowerHeads=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.085,0),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.65}),flowerCount);
     const flowerColors=[new THREE.Color(0xffd989),new THREE.Color(0xf8a8ca),new THREE.Color(0xe9f3ff),new THREE.Color(0xb7a3ff)];
     const flowerDummy=new THREE.Object3D();
     for(let i=0;i<flowerCount;i++){
-      const x=(Math.random()-.5)*170,z=(Math.random()-.5)*170,y=terrainHeight(x,z);
+      const x=(Math.random()-.5)*320,z=(Math.random()-.5)*320,y=terrainHeight(x,z);
       flowerDummy.position.set(x,y+.14,z);flowerDummy.scale.setScalar(.7+Math.random()*.8);flowerDummy.rotation.set(0,Math.random()*Math.PI,0);flowerDummy.updateMatrix();flowerStem.setMatrixAt(i,flowerDummy.matrix);
       flowerDummy.position.y=y+.3;flowerDummy.scale.setScalar(.65+Math.random()*.7);flowerDummy.updateMatrix();flowerHeads.setMatrixAt(i,flowerDummy.matrix);
       flowerHeads.setColorAt(i,flowerColors[i%flowerColors.length]);
@@ -187,18 +238,41 @@
     // Instanced grass for Android-friendly detail
     const grassGeo=new THREE.ConeGeometry(.025,.48,3);
     const grassMat=new THREE.MeshStandardMaterial({color:0x78a95f,roughness:.85,side:THREE.DoubleSide});
-    const grassCount=1300;
+    grassMat.onBeforeCompile=shader=>{
+      shader.uniforms.uWindTime={value:0};grassMat.userData.windUniform=shader.uniforms.uWindTime;
+      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nuniform float uWindTime;');
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x += sin(uWindTime + instanceMatrix[3].x * 0.08 + position.y * 5.0) * 0.42 * max(position.y + 0.24, 0.0);\ntransformed.z += cos(uWindTime * 0.8 + instanceMatrix[3].z * 0.07 + position.y * 4.0) * 0.24 * max(position.y + 0.24, 0.0);');
+    };
+    const grassCount=innerWidth<700?1500:3200;
     const grass=new THREE.InstancedMesh(grassGeo,grassMat,grassCount);
     grass.castShadow=false;grass.receiveShadow=true;
     const dummy=new THREE.Object3D();
     for(let i=0;i<grassCount;i++){
-      const x=(Math.random()-.5)*190,z=(Math.random()-.5)*190;
+      const x=(Math.random()-.5)*330,z=(Math.random()-.5)*330;
       dummy.position.set(x,terrainHeight(x,z)+.19,z);
       dummy.scale.set(.7+Math.random()*1.2,.7+Math.random()*1.3,.7+Math.random()*1.2);
       dummy.rotation.set(0,Math.random()*Math.PI,0);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);
     }
     grass.instanceMatrix.needsUpdate=true;
     scene.add(grass);
+
+    const bushCount=innerWidth<700?130:280;
+    const bushes=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.62,0),mat(0x477747,.95),bushCount);
+    for(let i=0;i<bushCount;i++){
+      const x=(Math.random()-.5)*320,z=(Math.random()-.5)*320;
+      setInstance(bushes,i,x,terrainHeight(x,z)+.3,z,.7+Math.random()*.9,.45+Math.random()*.4,.7+Math.random()*.9,Math.random()*Math.PI);
+      bushes.setColorAt(i,new THREE.Color().setHSL(.27+Math.random()*.06,.34,.31+Math.random()*.12));
+    }
+    bushes.instanceMatrix.needsUpdate=true;if(bushes.instanceColor)bushes.instanceColor.needsUpdate=true;scene.add(bushes);
+
+    const leafCount=innerWidth<700?14:32;
+    const fallingLeaves=new THREE.InstancedMesh(new THREE.ConeGeometry(.075,.2,3),new THREE.MeshBasicMaterial({color:0xf0b766}),leafCount);
+    const leafData=[];
+    for(let i=0;i<leafCount;i++){
+      leafData.push({x:(Math.random()-.5)*300,z:(Math.random()-.5)*300,phase:Math.random()*14,drift:Math.random()*Math.PI*2});
+      setInstance(fallingLeaves,i,leafData[i].x,8,leafData[i].z,.8,1,.55,Math.random()*Math.PI);
+    }
+    fallingLeaves.instanceMatrix.needsUpdate=true;scene.add(fallingLeaves);
 
     // Ancient ruin landmark
     const ruin=new THREE.Group();
@@ -213,17 +287,101 @@
     // A distant hill village gives the horizon a sense of scale.
     const village=new THREE.Group(),villageX=-78,villageZ=-72,villageGround=terrainHeight(villageX,villageZ);
     const houseMat=mat(0xb8a184,.95),roofMat=mat(0x644c50,.9),towerMat=mat(0x92979a,.95);
+    const windowMat=new THREE.MeshStandardMaterial({color:0xffc971,emissive:0xff9f40,emissiveIntensity:.65,roughness:.35});
     for(let i=0;i<5;i++){
       const x=(i%3)*7-7,z=Math.floor(i/3)*8-4;
       const house=new THREE.Group();
       const base=new THREE.Mesh(new THREE.BoxGeometry(4.2,3.2,3.8),houseMat);base.position.y=1.6;base.castShadow=true;house.add(base);
       const roof=new THREE.Mesh(new THREE.ConeGeometry(3.2,2.4,4),roofMat);roof.position.y=4.2;roof.rotation.y=Math.PI/4;roof.castShadow=true;house.add(roof);
+      const eaves=new THREE.Mesh(new THREE.BoxGeometry(5,.18,4.7),roofMat);eaves.position.y=3.12;eaves.castShadow=true;house.add(eaves);
+      const door=new THREE.Mesh(new THREE.BoxGeometry(.78,1.7,.12),mat(0x543b2d,.9));door.position.set(0,.86,1.96);house.add(door);
+      for(const wx of [-1.25,1.25]){
+        const window=new THREE.Mesh(new THREE.BoxGeometry(.62,.72,.1),windowMat);window.position.set(wx,2.05,1.96);house.add(window);
+        const cross=new THREE.Mesh(new THREE.BoxGeometry(.08,.82,.08),mat(0x583f30,.9));cross.position.set(wx,2.05,2.02);house.add(cross);
+      }
       house.position.set(x,0,z);village.add(house);
     }
     const villageTower=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.7,12,8),towerMat);
     villageTower.position.set(10,6,2);villageTower.castShadow=true;village.add(villageTower);
     const towerRoof=new THREE.Mesh(new THREE.ConeGeometry(2,3,8),roofMat);towerRoof.position.set(10,13.2,2);towerRoof.castShadow=true;village.add(towerRoof);
+    const plaza=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,.18,24),mat(0x8d8a78,.95));plaza.position.set(0,.02,3);plaza.receiveShadow=true;village.add(plaza);
+    const gate=new THREE.Group();
+    for(const x of [-4,4]){
+      const post=new THREE.Mesh(new THREE.CylinderGeometry(.28,.38,5.5,8),mat(0x76513a,.9));post.position.set(x,2.75,16);post.castShadow=true;gate.add(post);
+    }
+    const gateBeam=new THREE.Mesh(new THREE.BoxGeometry(11,.48,.62),mat(0x573c31,.88));gateBeam.position.set(0,5.2,16);gateBeam.castShadow=true;gate.add(gateBeam);
+    const gateCap=new THREE.Mesh(new THREE.BoxGeometry(12,.26,.95),mat(0x3f3434,.82));gateCap.position.set(0,5.58,16);gateCap.castShadow=true;gate.add(gateCap);village.add(gate);
+    const pathStone=new THREE.InstancedMesh(new THREE.BoxGeometry(1.65,.12,1.25),mat(0x969586,.95),24);
+    for(let i=0;i<24;i++){
+      const z=11+i*1.25,worldZ=villageZ+z,x=(i%2?-.4:.4)+(Math.random()-.5)*.24;
+      setInstance(pathStone,i,x,terrainHeight(villageX+x,worldZ)-villageGround+.08,z,.9,1,.92,Math.random()*.16);
+    }
+    pathStone.receiveShadow=true;village.add(pathStone);
+    const stall=new THREE.Group();
+    const stallCounter=new THREE.Mesh(new THREE.BoxGeometry(4,.9,1.3),mat(0x76513a,.9));stallCounter.position.set(0,.55,10);stallCounter.castShadow=true;stall.add(stallCounter);
+    const awning=new THREE.Mesh(new THREE.BoxGeometry(4.5,.18,2.2),mat(0x9b4050,.82));awning.position.set(0,2.45,10);awning.castShadow=true;stall.add(awning);
+    for(const x of [-1.8,1.8]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,2.8,6),bridgeWood);post.position.set(x,1.35,10);stall.add(post)}
+    village.add(stall);
+    const lanternMat=new THREE.MeshStandardMaterial({color:0xffbf70,emissive:0xff9d42,emissiveIntensity:1.2,roughness:.4});
+    const shopSign=new THREE.Mesh(new THREE.BoxGeometry(1.35,.9,.16),mat(0x71443a,.9));shopSign.position.set(0,3.05,10);village.add(shopSign);
+    const shopMark=new THREE.Mesh(new THREE.TorusGeometry(.24,.055,6,16),lanternMat);shopMark.position.set(0,3.05,10.12);village.add(shopMark);
+    const shopkeeper=new THREE.Group(),npcSkin=mat(0xe4b894,.72),npcHair=mat(0x332a31,.8),npcCloth=mat(0x4f7864,.88);
+    const npcRobe=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,4,8),npcCloth);npcRobe.position.y=1.12;npcRobe.castShadow=true;shopkeeper.add(npcRobe);
+    const npcHead=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),npcSkin);npcHead.position.y=2;npcHead.castShadow=true;shopkeeper.add(npcHead);
+    const npcHairCap=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8,0,Math.PI*2,0,Math.PI*.56),npcHair);npcHairCap.position.set(0,2.08,-.02);shopkeeper.add(npcHairCap);
+    for(const side of [-1,1]){
+      const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,3,6),npcCloth);arm.position.set(side*.42,1.28,0);arm.rotation.z=side*.16;arm.castShadow=true;shopkeeper.add(arm);
+      const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.38,3,6),mat(0x3e4148,.9));leg.position.set(side*.14,.38,0);shopkeeper.add(leg);
+    }
+    shopkeeper.position.set(2.8,0,8.5);village.add(shopkeeper);
+    function villageLantern(x,z){
+      const post=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,2.15,6),bridgeWood);post.position.set(x,1.08,z);post.castShadow=true;village.add(post);
+      const lamp=new THREE.Mesh(new THREE.BoxGeometry(.48,.62,.48),lanternMat);lamp.position.set(x,2.28,z);lamp.castShadow=true;village.add(lamp);
+      const cap=new THREE.Mesh(new THREE.ConeGeometry(.42,.24,4),roofMat);cap.position.set(x,2.72,z);cap.rotation.y=Math.PI/4;village.add(cap);
+    }
+    for(const [x,z] of [[-11,4],[-11,13],[11,4],[11,13],[-5,24],[5,24],[-4,-3],[4,-3]])villageLantern(x,z);
+    const squareGlow=new THREE.PointLight(0xffb76b,1.3,30,2);squareGlow.position.set(0,5,3);village.add(squareGlow);
     village.position.set(villageX,villageGround,villageZ);scene.add(village);
+
+    const landmarkLocations=[];
+    function makeLandmark(name,x,z,kind){
+      const landmark=new THREE.Group(),stone=mat(kind==='temple'?0xb4a989:0x777e7a,.92),dark=mat(0x11151c,1),glow=new THREE.MeshStandardMaterial({color:0x77ddff,emissive:0x1680a5,emissiveIntensity:1.4,roughness:.25});
+      if(kind==='cave'){
+        const mouth=new THREE.Mesh(new THREE.SphereGeometry(3.3,14,10,0,Math.PI*2,0,Math.PI/2),dark);mouth.position.y=1.1;landmark.add(mouth);
+        const arch=new THREE.Mesh(new THREE.TorusGeometry(3.1,.55,7,18,Math.PI),stone);arch.position.y=.9;arch.castShadow=true;landmark.add(arch);
+        for(let i=0;i<7;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.7+Math.random()*.8,0),stone);rock.position.set((Math.random()-.5)*8,.45,Math.random()*3-1);rock.castShadow=true;landmark.add(rock)}
+      }else if(kind==='keep'){
+        for(const [tx,tz,h] of [[-5,-3,13],[5,-3,10],[-5,5,8],[5,5,14]]){
+          const tower=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2,h,8),stone);tower.position.set(tx,h/2,tz);tower.castShadow=true;landmark.add(tower);
+          const roof=new THREE.Mesh(new THREE.ConeGeometry(2.4,2.8,8),roofMat);roof.position.set(tx,h+1.2,tz);landmark.add(roof);
+        }
+        const wall=new THREE.Mesh(new THREE.BoxGeometry(9,4,.9),stone);wall.position.set(0,2,1);wall.castShadow=true;landmark.add(wall);
+      }else if(kind==='dungeon'){
+        const opening=new THREE.Mesh(new THREE.BoxGeometry(4.4,5.5,.5),dark);opening.position.y=2.75;landmark.add(opening);
+        for(const x of [-3,3]){const pillar=new THREE.Mesh(new THREE.BoxGeometry(1,7,.9),stone);pillar.position.set(x,3.5,0);pillar.castShadow=true;landmark.add(pillar)}
+        const lintel=new THREE.Mesh(new THREE.BoxGeometry(7.5,1.1,1.2),stone);lintel.position.y=7;lintel.castShadow=true;landmark.add(lintel);
+        const seal=new THREE.Mesh(new THREE.TorusGeometry(1.7,.18,8,32),glow);seal.position.set(0,2.8,.4);landmark.add(seal);
+        const stairs=new THREE.Mesh(new THREE.BoxGeometry(8,.35,4),stone);stairs.position.set(0,.15,2.3);landmark.add(stairs);
+      }else if(kind==='chest'){
+        const base=new THREE.Mesh(new THREE.BoxGeometry(2,.95,1.35),mat(0x79502c,.7));base.position.y=.65;base.castShadow=true;landmark.add(base);
+        const lid=new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,2,12,1,false,0,Math.PI),mat(0x9b6b35,.68));lid.rotation.z=Math.PI/2;lid.position.y=1.22;landmark.add(lid);
+        const lock=new THREE.Mesh(new THREE.BoxGeometry(.22,.32,.14),mat(0xe4c878,.35,.5));lock.position.set(0,.75,.73);landmark.add(lock);
+      }else{
+        for(const tx of [-4,-1.35,1.35,4]){const column=new THREE.Mesh(new THREE.CylinderGeometry(.32,.45,6,8),stone);column.position.set(tx,3,0);column.castShadow=true;landmark.add(column)}
+        const lintel=new THREE.Mesh(new THREE.BoxGeometry(10,.65,1.5),stone);lintel.position.y=6.1;lintel.castShadow=true;landmark.add(lintel);
+        const portal=new THREE.Mesh(new THREE.TorusGeometry(2.25,.2,8,36),glow);portal.position.set(0,3.2,.15);landmark.add(portal);
+        const steps=new THREE.Mesh(new THREE.BoxGeometry(8,.35,5),stone);steps.position.set(0,.12,3);landmark.add(steps);
+      }
+      landmark.position.set(x,terrainHeight(x,z),z);scene.add(landmark);
+      landmarkLocations.push({name,position:landmark.position,found:false});
+      return landmark;
+    }
+    makeLandmark('Moonroot Grotto',96,58,'cave');
+    makeLandmark('Sunken Watch Temple',-132,98,'temple');
+    makeLandmark('Old Crown Keep',132,-42,'keep');
+    makeLandmark('Aether Vault',72,-138,'dungeon');
+    makeLandmark('Forgotten Cache',-32,-126,'chest');
+    landmarkLocations.push({name:'Whisperfall Lake',position:lake.position,found:false});
 
     // Detailed anime-inspired humanoid
     const player=new THREE.Group();
@@ -299,7 +457,8 @@
       mouth.position.set(0,.64,.65);mouth.rotation.z=Math.PI;g.add(mouth);
       g.userData={body,belly,phase:Math.random()*6};
       g.position.set(x,terrainHeight(x,z),z);scene.add(g);
-      enemies.push({g,hp:45,max:45,alive:true,hit:0});
+      if(enemies.length>=24){const deadIndex=enemies.findIndex(enemy=>!enemy.alive);if(deadIndex>=0)enemies.splice(deadIndex,1)}
+      enemies.push({g,hp:45,max:45,alive:true,hit:0,variant:variant%3,effects:{},statusClock:0});
     }
     for(let i=0;i<11;i++){
       const a=Math.random()*Math.PI*2,r=12+Math.random()*43;
@@ -308,22 +467,70 @@
 
     const particles=[];
     function burstParticles(point,color,count=18,size=.13){
-      for(let i=0;i<count;i++){
+      const particleLimit=innerWidth<700?90:220;
+      for(let i=0;i<count&&particles.length<particleLimit;i++){
         const m=new THREE.Mesh(new THREE.SphereGeometry(size*(.5+Math.random()),6,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:1}));
         m.position.copy(point);scene.add(m);
         particles.push({m,v:new THREE.Vector3((Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*5),life:.7+Math.random()*.5});
       }
     }
 
-    const state={hp:100,maxHp:100,mp:100,maxMp:100,xp:0,level:1,damage:18,mastery:{'Arcane Bolt':0,'Mending Light':0,'Aether Nova':0,'Ember Dart':0,'Frost Needle':0,'Wind Step':0},unlocked:new Set(['Arcane Bolt','Mending Light','Aether Nova','Ember Dart','Frost Needle','Wind Step']),active:'Arcane Bolt',coins:0};
-    const catalogue=[
-      ['Elemental','Ember Dart','Fire','A quick projectile of concentrated flame.','starter'],['Elemental','Frost Needle','Ice','A focused shard of freezing energy.','starter'],['Elemental','Gale Cutter','Wind','A crescent of compressed air.','locked'],['Elemental','Stone Guard','Earth','Raise a brief protective stone shell.','locked'],['Elemental','Thunder Arc','Lightning','Chain a spark to a nearby target.','locked'],['Elemental','Tidal Pulse','Water','A short-range wave that pushes foes.','locked'],
-      ['Arcane','Arcane Bolt','Arcane','A reliable bolt of raw aether.','starter'],['Arcane','Aether Nova','Arcane','Release a burst around yourself.','starter'],['Arcane','Mending Light','Life','Restore a portion of your health.','starter'],['Arcane','Blink','Space','A short spatial displacement.','locked'],['Arcane','Mana Siphon','Arcane','Recover mana from a marked target.','locked'],
-      ['Shadow','Umbral Step','Shadow','Slip through a short patch of shadow.','locked'],['Shadow','Night Bind','Shadow','Briefly root a nearby enemy.','locked'],['Nature','Vine Snare','Nature','Roots reach up to slow a foe.','locked'],['Nature','Spirit Companion','Spirit','Call a small helper spirit.','locked'],
-      ['Combat','Blade Focus','Weapon','Improve your next close-range strike.','locked'],['Combat','Iron Skin','Body','Temporarily reduce incoming damage.','locked'],['Summoning','Wisp Familiar','Summon','Summon a floating light companion.','locked'],['Summoning','Stone Golem','Summon','Call a sturdy guardian.','locked'],
-      ['Mystic','Aether Sense','Perception','Reveal nearby points of interest.','locked'],['Mystic','Skill Analysis','Knowledge','Study a creature to learn its traits.','locked'],['Mystic','Resonance','Fusion','Enhance a compatible spell combination.','locked']
+    const rankNames=['F','E','D','C','B','A','S','SS','SSS','EX','Mythical','Divine','Transcendent'];
+    const rankXp=[0,20,50,95,155,240,360,520,740,1020,1380,1840,2400];
+    const magicGroups={
+      'Elemental':['Fire','Water','Ice','Lightning','Wind','Earth','Lava','Metal','Sand','Crystal','Magma','Smoke','Steam','Storm','Sound','Light'],
+      'Nature & Life':['Wood','Nature','Plant','Flower','Vine','Poison','Beast','Animal','Insect','Blood','Life','Spirit','Healing','Regeneration','Purification'],
+      'Darkness':['Dark','Shadow','Death','Soul','Curse','Void','Nightmare','Necromancy','Phantom','Corruption','Fear','Abyss'],
+      'Cosmic & Dimensional':['Space','Time','Gravity','Dimension','Portal','Reality','Cosmic','Star','Moon','Sun','Galaxy','Black Hole','Spatial Distortion','Temporal Distortion'],
+      'Divine & Heavenly':['Holy','Heavenly','Divine','Celestial','Angel','Sacred Flame','Divine Protection','Judgment','Blessing','Miracle','Radiance'],
+      'Defensive & Protective':['Barrier','Shield','Armor','Reflection','Counter','Absorption','Fortress','Anti-Magic','Resistance','Sanctuary','Aegis'],
+      'Arcane & Mystical':['Arcane','Rune','Enchantment','Illusion','Magic Circles','Summoning','Telekinesis','Mana Manipulation','Sealing','Alchemy','Transformation','Duplication'],
+      'Special & Rare':['Chaos','Order','Creation','Destruction','Fate','Destiny','Probability','Mirror','Copy','Adaptation','Evolution','Infinity','Origin','Absolute Zero']
+    };
+    const elements=Object.entries(magicGroups).flatMap(([group,names])=>names.map(name=>({group,name})));
+    const spellRoles=[
+      ['bolt','Lance','Ranged strike','Launch a focused projectile at the nearest enemy.',8,10,16],
+      ['burst','Rupture','Area strike','Damage enemies in a close-radius burst.',18,18,22],
+      ['ward','Aegis','Defense','Reduce incoming damage for a short duration.',12,14,0],
+      ['dash','Traverse','Mobility','Surge forward and evade attacks.',8,10,0],
+      ['control','Bind','Control','Apply a type-specific control effect to a target.',12,16,12],
+      ['chain','Convergence','Chain strike','Strike a target and nearby enemies.',22,24,17],
+      ['heal','Renewal','Recovery','Restore health and remove one negative status.',16,20,0],
+      ['ultimate','Dominion','Ultimate','Unleash a large, high-impact area effect.',35,42,38],
+      ['passive','Resonance','Passive','Strengthen affinity mastery and mana recovery while awakened.',0,0,0]
     ];
-    const categories=['All','Elemental','Arcane','Shadow','Nature','Combat','Summoning','Mystic'];let selectedCat='All';
+    const spellCatalog=[];
+    const aspectWords={Fire:'Flame',Water:'Tide',Ice:'Frost',Lightning:'Thunder',Wind:'Gale',Earth:'Stone',Shadow:'Umbral',Space:'Spatial',Time:'Temporal',Nature:'Verdant',Holy:'Sacred','Black Hole':'Singularity','Absolute Zero':'Absolute Frost',Arcane:'Aether',Poison:'Venom',Blood:'Crimson',Sound:'Resonance',Gravity:'Gravitic',Metal:'Iron',Light:'Radiant',Death:'Requiem',Spirit:'Wraith',Healing:'Mending',Storm:'Tempest',Chaos:'Chaotic',Order:'Ordered',Creation:'Genesis',Destruction:'Ruin',Portal:'Waygate',Summoning:'Conjurer',Illusion:'Mirage',Barrier:'Bulwark',Shield:'Aegis',Armor:'Titan',Reflection:'Mirror',Counter:'Riposte',Absorption:'Devour',Fortress:'Citadel',Sanctuary:'Haven',Abyss:'Abyssal',Void:'Null',Dragon:'Draconic'};
+    const affinityColor={Fire:0xff704a,Water:0x45bfe8,Ice:0x8beaff,Lightning:0xffe45c,Wind:0x90f0c2,Earth:0xbba27a,Shadow:0x9878df,Space:0x62d9f5,Time:0xf5c874,Nature:0x72d27b,Holy:0xffe79a,Poison:0x9fe55f,Arcane:0x6fdcff};
+    for(const element of elements){
+      const aspect=aspectWords[element.name]||element.name.replace(/\s/g,'');
+      spellRoles.forEach((role,index)=>{
+        const [effect,tail,kind,description,mana,cooldown,power]=role;
+        spellCatalog.push({id:`${element.name}:${effect}`,name:`${aspect} ${tail}`,affinity:element.name,group:element.group,effect,kind,description:`${description} ${element.name} affinity expression.`,mana,cooldown,power,tier:index===0?0:index<3?1:index<6?2:3,range:effect==='bolt'?18:effect==='ultimate'?11:effect==='control'?10:6,radius:effect==='ultimate'?9:effect==='burst'?5:effect==='chain'?4:0,status:({Fire:'burning',Lava:'burning',Magma:'burning',Ice:'freezing','Absolute Zero':'freezing',Lightning:'paralysis',Poison:'poison',Shadow:'curse',Curse:'curse',Death:'curse',Dark:'fear',Abyss:'fear',Water:'slow',Wind:'slow',Nature:'rooted',Wood:'rooted',Vine:'rooted',Flower:'blindness',Insect:'poison',Sound:'stun',Gravity:'slow',Time:'slow'})[element.name]||'slow',color:affinityColor[element.name]||0xb18cff});
+      });
+    }
+    const hybridPaths=[['Fire','Wind','Inferno Storm','ultimate'],['Water','Ice','Absolute Frost','control'],['Nature','Earth','World Tree','heal'],['Shadow','Death','Abyss Monarch','chain'],['Space','Time','Chrono Dimension','dash'],['Holy','Light','Divine Radiance','burst'],['Lightning','Metal','Thunder Forge','bolt']];
+    for(const [first,second,name,effect] of hybridPaths)spellCatalog.push({id:`hybrid:${name}`,name,affinity:`${first} + ${second}`,requirements:[first,second],group:'Hybrid',effect,kind:'Hybrid technique',description:`A unique convergence of ${first} and ${second}; its paired effects grow with both affinities.`,mana:32,cooldown:36,power:34,tier:4,range:effect==='bolt'?20:11,radius:effect==='ultimate'?10:effect==='burst'?7:5,status:first==='Ice'||second==='Ice'?'freezing':'stun',color:affinityColor[first]||0xffdf8b});
+    const buildNodes=[['Elemental Scholar','Elemental','Damage from elemental spells +8%.',1],['Shadowstep','Assassin','Dash cooldown reduced by 15%.',1],['Sanctified Pulse','Divine','Healing restores 15% more.',1],['Iron Resolve','Defender','Incoming damage reduced by 6%.',1],['Deep Wells','Mage','Maximum mana +15.',1],['Kindled Mastery','Elemental','Elemental skill XP +20%.',2],['Umbral Harvest','Shadow','Defeats restore 5 mana.',2],['Warden Circle','Defender','Barrier duration +25%.',2],['Living Current','Healer','Healing spells also restore 4 mana.',2],['Spirit Covenant','Summoner','Control spells gain +2 range.',2],['Hybrid Resonance','Hybrid','Hybrid spell damage +12%.',3],['Sovereign Will','Custom','All spell cooldowns reduced by 8%.',3]];
+    function registerRareForm(title,affinity){
+      const id=`awakening:${title}`;if(spellCatalog.some(spell=>spell.id===id))return;
+      spellCatalog.push({id,name:`${title} Awakening`,affinity,group:'Special Awakening',effect:'awakening',kind:'Transformation',description:`A rare title transformation: ${title}. Grants a temporary combat form and aura.`,mana:40,cooldown:60,power:55,tier:5,range:0,radius:10,status:'stun',color:affinityColor[affinity]||0xffdf8b});
+    }
+    const state={hp:100,maxHp:100,mp:100,maxMp:100,xp:0,level:1,damage:18,mastery:{'Arcane Bolt':0,'Mending Light':0,'Aether Nova':0,'Ember Dart':0,'Frost Needle':0,'Wind Step':0},unlocked:new Set(['Arcane Bolt','Mending Light','Aether Nova','Ember Dart','Frost Needle','Wind Step']),active:'Arcane Bolt',coins:0,affinities:['Arcane'],affinityXp:{Arcane:0},skillXp:{},awakenings:[],titles:[],achievements:[],rareForms:{},skillNodes:[],kills:0,skillPoints:0,hunterRank:'F',cooldowns:{},buffs:{ward:0,transformation:0},equipped:['Arcane Bolt','Mending Light','Aether Nova'],examPassed:[]};
+    function loadProgress(){
+      try{const saved=JSON.parse(localStorage.getItem('infiniteRealms.phase3'));if(!saved)return;
+        for(const key of ['hp','maxHp','mp','maxMp','xp','level','coins','kills','skillPoints','hunterRank','active'])if(saved[key]!==undefined)state[key]=saved[key];
+        for(const key of ['mastery','affinityXp','skillXp','rareForms'])if(saved[key]&&typeof saved[key]==='object')state[key]=saved[key];
+        state.cooldowns={};
+        for(const key of ['affinities','awakenings','titles','achievements','skillNodes','examPassed','equipped'])if(Array.isArray(saved[key]))state[key]=saved[key];
+        if(Array.isArray(saved.unlocked))state.unlocked=new Set(saved.unlocked);
+        for(const [title,affinity] of Object.entries(state.rareForms))registerRareForm(title,affinity);
+        state.hp=Math.min(state.maxHp,Math.max(1,state.hp));state.mp=Math.min(state.maxMp,Math.max(0,state.mp));
+      }catch(error){console.warn('Progress save could not be loaded.',error)}
+    }
+    function saveProgress(){try{localStorage.setItem('infiniteRealms.phase3',JSON.stringify({...state,unlocked:[...state.unlocked]}))}catch(error){console.warn('Progress save could not be written.',error)}}
+    loadProgress();
+    let selectedCat='All',selectedSection='Grimoire';
     function ui(){
       document.getElementById('hpbar').style.width=(state.hp/state.maxHp*100)+'%';
       document.getElementById('mpbar').style.width=(state.mp/state.maxMp*100)+'%';
@@ -332,7 +539,7 @@
       document.getElementById('mptext').textContent=Math.ceil(state.mp)+'/'+state.maxMp;
       document.getElementById('xptext').textContent=state.xp+'/100';
       document.getElementById('level').textContent='LEVEL '+state.level;
-      document.getElementById('className').textContent=state.level<3?'Unawakened Adventurer':state.active+' Adept';
+      document.getElementById('className').textContent=`${state.hunterRank} Hunter · ${state.affinities[0]||'Unawakened'}`;
       document.getElementById('coords').textContent=`X: ${player.position.x.toFixed(0)} · Z: ${player.position.z.toFixed(0)}`;
     }
     function toast(title,msg){
@@ -340,16 +547,108 @@
       clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',1900);
     }
     function openPanel(){document.getElementById('panel').style.display='block';renderPanel()}
+    function affinityRank(name){const xp=state.affinityXp[name]||0;let rank=0;for(let i=1;i<rankXp.length;i++)if(xp>=rankXp[i])rank=i;return rank}
+    function skillRank(id){const xp=state.skillXp[id]||0;let rank=0;for(let i=1;i<rankXp.length;i++)if(xp>=rankXp[i])rank=i;return rank}
     function renderPanel(){
-      document.getElementById('profile').innerHTML=`<div style="display:flex;gap:18px;flex-wrap:wrap;color:#c4d7e9;font-size:12px;margin:12px 0"><span>Level <b>${state.level}</b></span><span>XP <b>${state.xp}/100</b></span><span>Known skills <b>${state.unlocked.size}</b></span><span>Coins <b>${state.coins}</b></span><span>Skill points <b>${Math.max(0,state.level-1)}</b></span></div>`;
-      document.getElementById('tabs').innerHTML=categories.map(c=>`<button class="tab ${selectedCat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
-      document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{selectedCat=b.dataset.cat;renderPanel()});
-      const list=catalogue.filter(s=>selectedCat==='All'||s[0]===selectedCat);
-      document.getElementById('skills').innerHTML=list.map(s=>{
-        const owned=state.unlocked.has(s[1]);
-        return `<div class="skill"><strong>${s[1]}</strong><em>${s[0]} · ${s[2]} ${owned?'· UNLOCKED':'· DISCOVERABLE'}</em><p>${s[3]} ${owned?`Mastery: ${state.mastery[s[1]]||0}%`:'Unlock by progressing through the realm.'}</p><button data-skill="${s[1]}" ${!owned?'disabled':''}>${owned?'Equip / Cast':'Locked'}</button></div>`;
-      }).join('');
-      document.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{state.active=b.dataset.skill;toast('Ability selected',state.active);renderPanel();ui()});
+      const sectionNames=['Grimoire','Awakening','Skill Tree','Hunter Rank','Status'];
+      const nextXp=100-state.xp;
+      document.getElementById('profile').innerHTML=`<div class="progress-summary"><span>LV ${state.level}</span><span>${state.hunterRank} Hunter</span><span>${state.affinities.length} affinity${state.affinities.length===1?'':'ies'}</span><span>${state.kills} defeats</span><span>${state.coins} coins</span><span>${state.skillPoints} skill points</span></div><div class="tabs">${sectionNames.map(name=>`<button class="tab ${selectedSection===name?'active':''}" data-section="${name}">${name}</button>`).join('')}</div>`;
+      document.querySelectorAll('[data-section]').forEach(button=>button.onclick=()=>{selectedSection=button.dataset.section;renderPanel()});
+      const tabs=document.getElementById('tabs'),skills=document.getElementById('skills');
+      if(selectedSection==='Grimoire'){
+        tabs.innerHTML=`<div class="filter-row">${['All',...Object.keys(magicGroups)].map(group=>`<button class="tab ${selectedCat===group?'active':''}" data-group="${group}">${group}</button>`).join('')}</div><div class="filter-row">${state.affinities.map(name=>`<button class="tab ${selectedCat===name?'active':''}" data-affinity="${name}">${name} · ${rankNames[affinityRank(name)]}</button>`).join('')}</div><div class="filter-row">${state.equipped.map((id,index)=>`<span class="progress-box">Slot ${index+1}: ${spellCatalog.find(spell=>spell.id===id)?.name||id}</span>`).join('')}</div>`;
+        skills.innerHTML='';
+        const chosenAffinity=state.affinities.includes(selectedCat)?selectedCat:null;
+        const list=spellCatalog.filter(spell=>(chosenAffinity?spell.affinity===chosenAffinity:(selectedCat==='All'||spell.group===selectedCat))&&(state.affinities.includes(spell.affinity)||selectedCat!=='All')).slice(0,72);
+        skills.innerHTML=list.map(spell=>{
+          const known=spellAvailable(spell),rank=skillRank(spell.id),needRank=rankNames[spell.tier],threshold=rankXp[rank+1]||rankXp.at(-1),progress=rank===rankNames.length-1?100:Math.min(100,(state.skillXp[spell.id]||0)/threshold*100),equipped=state.equipped.indexOf(spell.id);
+          return `<div class="skill"><strong>${spell.name}</strong><em>${spell.affinity} · ${spell.kind} · ${known?rankNames[rank]+' RANK':'REQUIRES '+needRank}</em><p>${spell.description}<br>${spell.mana} MP · ${spell.cooldown}s cooldown · ${spell.range}m range · power ${spell.power}</p><div class="rankbar"><i style="width:${progress}%"></i></div><p>Mastery ${state.skillXp[spell.id]||0} XP${equipped>=0?` · Equipped ${equipped+1}`:''}</p>${known?`<button data-cast="${spell.id}">Cast</button><button data-equip="${spell.id}">Equip</button>`:'<button disabled>Affinity / rank locked</button>'}</div>`;
+        }).join('')||'<div class="progress-box">No spells in this view. Awaken an affinity to discover its spell family.</div>';
+        tabs.querySelectorAll('[data-group]').forEach(button=>button.onclick=()=>{selectedCat=button.dataset.group;renderPanel()});
+        tabs.querySelectorAll('[data-affinity]').forEach(button=>button.onclick=()=>{selectedCat=button.dataset.affinity;renderPanel()});
+        skills.querySelectorAll('[data-cast]').forEach(button=>button.onclick=()=>castSpell(button.dataset.cast));
+        skills.querySelectorAll('[data-equip]').forEach(button=>button.onclick=()=>equipSpell(button.dataset.equip));
+      }else if(selectedSection==='Awakening'){
+        const probabilities='Common 60% · Rare 25% · Legendary 10% · Mythical 4% · Divine 1%';
+        tabs.innerHTML=`<div class="progress-box">Affinity collection: ${state.affinities.join(' · ')}<br>Rarity draw: ${probabilities}<br>Awakening trial: reach level 3 and defeat 3 creatures. Additional draws cost 25 coins.</div><button class="tab" id="awakenBtn">Attempt Awakening</button><div class="progress-box">Hidden trial: level 8, 20 defeats, 75 coins. Forbidden trial: level 12, 35 defeats, 150 coins.</div><button class="tab" id="hiddenTrial">Hidden affinity trial</button><button class="tab" id="forbiddenTrial">Forbidden affinity trial</button><div class="progress-box">Hybrid paths unlock when both component affinities are awakened: Fire + Wind, Water + Ice, Nature + Earth, Shadow + Death, Space + Time, Holy + Light, Lightning + Metal.</div><div class="progress-box">Rare titles: ${state.titles.join(' · ')||'None'}<br>Awakenings: ${state.awakenings.join(' · ')||'None'}</div>`;
+        skills.innerHTML='';document.getElementById('awakenBtn').onclick=attemptAwakening;document.getElementById('hiddenTrial').onclick=()=>attemptSpecialAwakening('Hidden');document.getElementById('forbiddenTrial').onclick=()=>attemptSpecialAwakening('Forbidden');
+      }else if(selectedSection==='Skill Tree'){
+        tabs.innerHTML=`<div class="progress-box">Spend points earned from leveling. Reset costs 100 coins. ${state.skillPoints} points available.</div><button class="tab" id="resetTree">Reset tree (100 coins)</button>`;
+        skills.innerHTML=buildNodes.map(([name,tree,description,cost],index)=>{const bought=state.skillNodes.includes(name),prereq=index<5||state.skillNodes.includes(buildNodes[index-5]?.[0]);return `<div class="skill"><strong>${name}</strong><em>${tree} build · ${cost} point${cost>1?'s':''}</em><p>${description}${index>=5&&!prereq?'<br>Requires a foundation skill in this path.':''}</p><button data-node="${name}" ${bought||!prereq||state.skillPoints<cost?'disabled':''}>${bought?'Learned':!prereq?'Prerequisite required':`Learn · ${cost} point${cost>1?'s':''}`}</button></div>`}).join('');
+        document.getElementById('resetTree').onclick=()=>{if(state.coins<100){toast('Not enough coins','A skill reset costs 100 coins.');return}state.coins-=100;state.skillPoints+=state.skillNodes.reduce((sum,name)=>sum+(buildNodes.find(node=>node[0]===name)?.[3]||0),0);if(state.skillNodes.includes('Deep Wells'))state.maxMp=Math.max(100,state.maxMp-15);state.mp=Math.min(state.mp,state.maxMp);state.skillNodes=[];saveProgress();renderPanel()};
+        skills.querySelectorAll('[data-node]').forEach(button=>button.onclick=()=>{const node=buildNodes.find(item=>item[0]===button.dataset.node);if(!node||state.skillPoints<node[3])return;state.skillPoints-=node[3];state.skillNodes.push(node[0]);if(node[0]==='Deep Wells'){state.maxMp+=15;state.mp+=15}saveProgress();renderPanel()});
+      }else if(selectedSection==='Hunter Rank'){
+        const hunterRanks=['F','E','D','C','B','A','S','SS','SSS','National','Monarch','Transcendent'],rankIndex=Math.max(0,hunterRanks.indexOf(state.hunterRank)),requiredLevel=(rankIndex+1)*3,requiredKills=(rankIndex+1)*5;
+        tabs.innerHTML=`<div class="progress-box"><strong>${state.hunterRank} RANK HUNTER</strong><br>Next exam: level ${requiredLevel}, ${requiredKills} defeats, and ${Math.min(3,state.affinities.length)} affinity mastery ranks at C or higher.<br>Progress: level ${state.level}/${requiredLevel} · defeats ${state.kills}/${requiredKills}</div><button class="tab" id="rankExam">Take promotion exam</button><div class="progress-box">Dungeon access: ${state.level>=6?'Aether Vault open':'Aether Vault requires level 6'} · ${state.level>=12?'Moonroot Grotto open':'Moonroot Grotto requires level 12'}</div>`;
+        skills.innerHTML='';document.getElementById('rankExam').onclick=()=>attemptRankExam(hunterRanks,requiredLevel,requiredKills);
+      }else{
+        tabs.innerHTML=`<div class="progress-box">Level ${state.level} · XP ${state.xp}/100 (${nextXp} to level) · hunter rank ${state.hunterRank}<br>HP ${Math.ceil(state.hp)}/${state.maxHp} · MP ${Math.ceil(state.mp)}/${state.maxMp}<br>Affinity ranks: ${state.affinities.map(name=>`${name} ${rankNames[affinityRank(name)]}`).join(' · ')}</div><div class="progress-box">Combat: ${state.kills} defeats · skill points ${state.skillPoints} · coins ${state.coins}<br>Equipped: ${state.equipped.join(' / ')}</div><div class="progress-box">Achievements: ${state.achievements.join(' · ')||'No achievements yet'}<br>Awakenings: ${state.awakenings.join(' · ')||'None'}</div>`;
+        skills.innerHTML='';
+      }
+      document.getElementById('panelIntro').textContent=selectedSection==='Grimoire'?`${spellCatalog.length} codex entries · ${state.affinities.length} awakened affinities · mastery increases on successful use.`:'Progress is saved on this device. Rank and affinity requirements gate advancement.';
+    }
+    function equipSpell(id){const spell=spellCatalog.find(item=>item.id===id);if(!spell||!spellAvailable(spell))return;const current=state.equipped.indexOf(id);if(current>=0){toast('Already equipped',`This spell is in slot ${current+1}.`);return}const slot=state.equipped.findIndex(item=>!spellCatalog.some(candidate=>candidate.id===item));const index=slot>=0?slot:state.equipped.length%3;state.equipped[index]=id;state.active=spell.name;saveProgress();renderPanel();ui();toast('Ability equipped',`${spell.name} · slot ${index+1}`)}
+    function gainSpellXp(spell,amount=4){
+      if(spell.group==='Elemental'&&treeBonus('Kindled Mastery'))amount=Math.ceil(amount*1.2);
+      const before=skillRank(spell.id);state.skillXp[spell.id]=(state.skillXp[spell.id]||0)+amount;
+      const affinityXp=spell.requirements||[spell.affinity];for(const affinity of affinityXp){const oldRank=affinityRank(affinity);state.affinityXp[affinity]=(state.affinityXp[affinity]||0)+Math.ceil(amount*.65);const newRank=affinityRank(affinity);if(newRank>oldRank){circle.material.color.setHex(affinityColor[affinity]||0x7eeaff);burstParticles(player.position.clone().add(new THREE.Vector3(0,1.2,0)),affinityColor[affinity]||0x7eeaff,12,.09);toast('AFFINITY RANK UP',`${affinity} reached ${rankNames[newRank]} rank.`)}}
+      const after=skillRank(spell.id);if(after>before)toast('SKILL RANK UP',`${spell.name} reached ${rankNames[after]} rank.`);
+      state.mastery[spell.name]=Math.min(100,(state.skillXp[spell.id]||0));
+      if(state.kills>=10&&!state.achievements.includes('Slimebreaker'))state.achievements.push('Slimebreaker');
+      saveProgress();if(document.getElementById('panel').style.display==='block')renderPanel();
+    }
+    function spellAvailable(spell){return (spell.requirements||[spell.affinity]).every(name=>state.affinities.includes(name)&&affinityRank(name)>=spell.tier)}
+    function treeBonus(name){return state.skillNodes.includes(name)}
+    function castSpell(id){
+      const spell=spellCatalog.find(item=>item.id===id);if(!spell||!spellAvailable(spell)){toast('Spell locked','Awaken its affinity and meet the required rank.');return}
+      if(spell.effect==='passive'){toast('Passive ability',`${spell.name} is active while its affinity is awakened.`);return}
+      const now=performance.now()/1000,readyAt=state.cooldowns[id]||0;if(now<readyAt){toast('Cooling down',`${(readyAt-now).toFixed(1)} seconds remaining.`);return}
+      if(state.mp<spell.mana){toast('Not enough mana',`This spell costs ${spell.mana} MP.`);return}
+      const spellRange=spell.range+(spell.effect==='control'&&treeBonus('Spirit Covenant')?2:0),target=nearestEnemy(spellRange);if(['bolt','control','chain'].includes(spell.effect)&&!target){toast('No target in range',`${spellRange}m spell range.`);return}
+      const cooldownBonus=(treeBonus('Sovereign Will') ? .92 : 1)*(spell.effect==='dash'&&treeBonus('Shadowstep') ? .85 : 1);
+      state.mp-=spell.mana;state.cooldowns[id]=now+spell.cooldown*cooldownBonus;player.userData.attack=.26;
+      const mastery=skillRank(id),treeDamage=(spell.group==='Elemental'&&treeBonus('Elemental Scholar') ? .08 : 0)+(spell.group==='Hybrid'&&treeBonus('Hybrid Resonance') ? .12 : 0),power=spell.power*(1+mastery*.035+treeDamage);
+      if(spell.effect==='bolt')projectile(target,spell.color,power+state.level*1.5,spell.affinity,spell.status,()=>gainSpellXp(spell));
+      else if(spell.effect==='burst'||spell.effect==='ultimate'){
+        let hits=0;for(const enemy of enemies)if(enemy.alive&&enemy.g.position.distanceTo(player.position)<spell.radius){damageEnemy(enemy,power+state.level*2,spell.affinity,spell.status);hits++}
+        burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),spell.color,spell.effect==='ultimate'?24:12,.09);if(hits)gainSpellXp(spell);else toast(spell.name,'No enemies caught in the area.');
+      }else if(spell.effect==='awakening'){
+        state.buffs.transformation=20;state.buffs.ward=Math.max(state.buffs.ward,10);player.scale.setScalar(1.18);circle.material.color.setHex(spell.color);
+        for(const enemy of enemies)if(enemy.alive&&enemy.g.position.distanceTo(player.position)<spell.radius)damageEnemy(enemy,power*.65,spell.affinity,'stun',2);
+        burstParticles(player.position.clone().add(new THREE.Vector3(0,1.3,0)),spell.color,18,.1);gainSpellXp(spell);toast('AWAKENING FORM',`${spell.name} · 20 seconds`);
+      }else if(spell.effect==='ward'){
+        state.buffs.ward=Math.max(state.buffs.ward,(10+mastery*1.5)*(treeBonus('Warden Circle')?1.25:1));burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),spell.color,8,.08);gainSpellXp(spell);toast('Ward raised',`${spell.name} reduces incoming damage for ${state.buffs.ward.toFixed(0)} seconds.`);
+      }else if(spell.effect==='dash'){
+        const direction=new THREE.Vector3(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y));player.position.addScaledVector(direction,6+mastery*.2);player.position.y=terrainHeight(player.position.x,player.position.z);player.userData.dodge=.32;burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),spell.color,8,.07);gainSpellXp(spell);
+      }else if(spell.effect==='control'){
+        damageEnemy(target,power+state.level,spell.affinity,spell.status,4+mastery*.3);gainSpellXp(spell);
+      }else if(spell.effect==='chain'){
+        const nearby=enemies.filter(enemy=>enemy.alive&&enemy.g.position.distanceTo(target.g.position)<spell.radius).slice(0,4);for(const enemy of nearby)damageEnemy(enemy,power+state.level,spell.affinity,spell.status);if(nearby.length)gainSpellXp(spell);
+      }else if(spell.effect==='heal'){
+        const healed=Math.min(state.maxHp-state.hp,(24+state.level*2+mastery*2)*(treeBonus('Sanctified Pulse')?1.15:1));state.hp+=healed;if(treeBonus('Living Current'))state.mp=Math.min(state.maxMp,state.mp+4);player.userData.regeneration=8;const negative=['burning','poison','curse','slow','paralysis'];for(const effect of negative)delete player.userData[effect];burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),spell.color,10,.08);gainSpellXp(spell);toast(spell.name,`Restored ${Math.round(healed)} HP.`);
+      }
+      ui();saveProgress();
+    }
+    function attemptAwakening(){
+      const first=state.awakenings.length===0;if(state.level<3||state.kills<3){toast('Trial incomplete','Reach level 3 and defeat 3 creatures first.');return}if(!first&&state.coins<25){toast('Trial fee required','A further awakening attempt costs 25 coins.');return}if(!first)state.coins-=25;
+      const buckets=[['Common',.60],['Rare',.25],['Legendary',.10],['Mythical',.04],['Divine',.01]];let roll=Math.random(),rarity=buckets.find(([,weight])=>(roll-=weight)<=0)?.[0]||'Common';
+      const raritySets={Rare:['Sand','Smoke','Beast','Insect','Phantom','Portal','Rune','Reflection','Copy','Sound','Blood'],Legendary:['Shadow','Death','Space','Time','Gravity','Holy','Divine','Celestial','Phoenix'],Mythical:['Reality','Black Hole','Chaos','Creation','Infinity','Origin','Absolute Zero','Fate'],Divine:['Holy','Divine','Radiance','Miracle','Origin']};
+      let pool=elements.map(item=>item.name).filter(name=>!state.affinities.includes(name));if(raritySets[rarity]){const matching=pool.filter(name=>raritySets[rarity].includes(name));if(matching.length)pool=matching;else rarity='Rare'}if(!pool.length){toast('Awakening complete','Every listed affinity has already been awakened.');return}
+      const affinity=pool[Math.floor(Math.random()*pool.length)];state.affinities.push(affinity);state.affinityXp[affinity]=0;state.awakenings.push(`${rarity} ${affinity}`);state.achievements.push(`Awakened ${affinity}`);
+      if(['Legendary','Mythical','Divine'].includes(rarity)){const specialTitles=['Shadow Monarch','Dragon Emperor','Phoenix Sovereign','Celestial Guardian','Void Walker','Time Keeper','World Tree Guardian','Divine Apostle','Chaos King','Eternal Frost Sovereign','Starborn','Abyssal Lord'];const title=specialTitles[Math.floor(Math.random()*specialTitles.length)];if(!state.titles.includes(title)){state.titles.push(title);state.achievements.push(`Rare title: ${title}`);state.rareForms[title]=affinity;registerRareForm(title,affinity)}}
+      selectedCat=affinity;saveProgress();ui();renderPanel();toast(`${rarity} Awakening`,`${affinity} affinity unlocked.`);
+    }
+    function attemptSpecialAwakening(kind){
+      const trial=kind==='Hidden'?{level:8,kills:20,cost:75,affinities:['Fate','Destiny','Probability','Mirror','Adaptation']}:{level:12,kills:35,cost:150,affinities:['Void','Death','Black Hole','Absolute Zero','Corruption']};
+      if(state.level<trial.level||state.kills<trial.kills||state.coins<trial.cost){toast(`${kind} trial incomplete`,`Requires level ${trial.level}, ${trial.kills} defeats, and ${trial.cost} coins.`);return}
+      const pool=trial.affinities.filter(name=>!state.affinities.includes(name));if(!pool.length){toast(`${kind} trial complete`,'This path has already been fully awakened.');return}
+      const affinity=pool[Math.floor(Math.random()*pool.length)];state.coins-=trial.cost;state.affinities.push(affinity);state.affinityXp[affinity]=0;state.awakenings.push(`${kind} ${affinity}`);state.achievements.push(`${kind} affinity: ${affinity}`);selectedCat=affinity;saveProgress();ui();renderPanel();toast(`${kind.toUpperCase()} AWAKENING`,`${affinity} affinity unlocked.`);
+    }
+    function attemptRankExam(ranks,requiredLevel,requiredKills){
+      const current=Math.max(0,ranks.indexOf(state.hunterRank)),mastered=state.affinities.filter(name=>affinityRank(name)>=3).length;
+      if(current>=ranks.length-1){toast('Maximum hunter rank','You have reached Transcendent rank.');return}
+      if(state.level<requiredLevel||state.kills<requiredKills||mastered<Math.min(3,state.affinities.length)){toast('Exam requirements unmet',`Need level ${requiredLevel}, ${requiredKills} defeats, and affinity rank C mastery.`);return}
+      state.hunterRank=ranks[current+1];state.examPassed.push(state.hunterRank);state.achievements.push(`${state.hunterRank} Hunter promotion`);saveProgress();renderPanel();ui();toast('PROMOTION PASSED',`Hunter rank ${state.hunterRank} achieved.`);
     }
     document.getElementById('menuBtn').onclick=openPanel;
     document.getElementById('close').onclick=()=>document.getElementById('panel').style.display='none';
@@ -390,52 +689,62 @@
       }
       burstParticles(player.position.clone().add(new THREE.Vector3(0,.8,1)),0xbaf4ff,count?12:5,.06);
     }
-    function damageEnemy(e,dmg){
+    function damageEnemy(e,dmg,element='Arcane',status=null,statusDuration=2){
       if(!e.alive)return;
-      e.hp-=dmg;e.hit=.18;
-      burstParticles(e.g.position.clone().add(new THREE.Vector3(0,1,0)),0xffb66d,7,.08);
+      const critical=Math.random()<.08;if(critical)dmg*=1.5;
+      const weaknesses=[['Fire','Light','Lightning'],['Lightning','Earth','Poison'],['Ice','Water','Wind']],resistances=[['Water','Ice'],['Water','Nature'],['Fire','Earth']];
+      if(weaknesses[e.variant]?.includes(element))dmg*=1.35;
+      if(resistances[e.variant]?.includes(element))dmg*=.72;
+      e.hp-=Math.max(1,dmg);e.hit=.18;
+      if(status)e.effects[status]=Math.max(e.effects[status]||0,statusDuration);
+      if(critical)toast('CRITICAL HIT',`${Math.round(dmg)} damage`);
+      burstParticles(e.g.position.clone().add(new THREE.Vector3(0,1,0)),affinityColor[element]||0xffb66d,5,.075);
       if(e.hp<=0){
-        e.alive=false;scene.remove(e.g);state.xp+=35;state.coins+=4;
-        if(state.xp>=100){
-          state.xp-=100;state.level++;state.maxHp+=10;state.maxMp+=8;state.hp=state.maxHp;state.mp=state.maxMp;
-          toast('LEVEL UP!',`You reached level ${state.level}. New paths are opening.`);
-        }else toast('Creature defeated','+35 XP · +4 coins');
-        ui();
+        e.alive=false;scene.remove(e.g);state.xp+=35;state.coins+=4;state.kills++;if(treeBonus('Umbral Harvest'))state.mp=Math.min(state.maxMp,state.mp+5);
+        while(state.xp>=100){state.xp-=100;state.level++;state.skillPoints++;state.maxHp+=10;state.maxMp+=8;state.hp=state.maxHp;state.mp=state.maxMp;toast('LEVEL UP!',`Level ${state.level} · +1 skill point.`)}
+        if(state.kills===1)state.achievements.push('First victory');
+        if(state.kills>=10&&!state.achievements.includes('Slimebreaker'))state.achievements.push('Slimebreaker');
+        if(state.kills>=25&&!state.achievements.includes('Wilds Warden'))state.achievements.push('Wilds Warden');
+        if(state.xp<65)toast('Creature defeated','+35 XP · +4 coins');
+        saveProgress();ui();
       }
     }
     function nearestEnemy(range=9){let best=null,bd=range;for(const e of enemies)if(e.alive){const d=e.g.position.distanceTo(player.position);if(d<bd){bd=d;best=e}}return best}
     const shots=[];
-    function projectile(target,color=0x67dfff,damage=18){
+    function projectile(target,color=0x67dfff,damage=18,element='Arcane',status=null,onHit=null){
       const start=player.position.clone().add(new THREE.Vector3(0,1.6,0)),end=target.g.position.clone().add(new THREE.Vector3(0,.7,0));
       const orb=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),new THREE.MeshBasicMaterial({color}));
       orb.position.copy(start);scene.add(orb);
       const line=end.clone().sub(start);let elapsed=0,duration=.28;
       const fn=dt=>{
         elapsed+=dt;orb.position.copy(start).addScaledVector(line,Math.min(1,elapsed/duration));
-        if(elapsed>=duration){scene.remove(orb);orb.geometry.dispose();orb.material.dispose();damageEnemy(target,damage);return true}return false;
+        if(elapsed>=duration){scene.remove(orb);orb.geometry.dispose();orb.material.dispose();if(target.alive){damageEnemy(target,damage,element,status);if(onHit)onHit()}return true}return false;
       };shots.push(fn);
     }
-    function cast(n){
+    function castLegacy(n){
       const name=n===1?'Arcane Bolt':n===2?'Mending Light':'Aether Nova';
       if(!state.unlocked.has(name))return;
       player.userData.attack=.28;
       if(n===2){
         if(state.mp<25){toast('Not enough mana','Wait for mana to recover.');return}
-        state.mp-=25;state.hp=Math.min(state.maxHp,state.hp+34);state.mastery[name]=Math.min(100,(state.mastery[name]||0)+5);
+        state.mp-=25;state.hp=Math.min(state.maxHp,state.hp+34*(treeBonus('Sanctified Pulse')?1.15:1));if(treeBonus('Living Current'))state.mp=Math.min(state.maxMp,state.mp+4);state.mastery[name]=Math.min(100,(state.mastery[name]||0)+5);
+        player.userData.regeneration=8;gainSpellXp(spellCatalog.find(spell=>spell.id==='Arcane:heal'));
         burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),0x75f4b0,22,.1);toast('Mending Light','Health restored.');ui();return;
       }
       const cost=n===1?10:35;if(state.mp<cost){toast('Not enough mana','Wait for mana to recover.');return}state.mp-=cost;
       if(n===1){
         const e=nearestEnemy(16);
-        if(e)projectile(e,0x65dfff,20+state.level*2);else toast('Arcane Bolt','No creature in range.');
+        if(e)projectile(e,0x65dfff,20+state.level*2,'Arcane',null,()=>gainSpellXp(spellCatalog.find(spell=>spell.id==='Arcane:bolt')));else toast('Arcane Bolt','No creature in range.');
         state.mastery[name]=(state.mastery[name]||0)+3;
       }else{
         let count=0;
         for(const e of enemies)if(e.alive&&e.g.position.distanceTo(player.position)<6){damageEnemy(e,32+state.level*3);count++}
+        if(count)gainSpellXp(spellCatalog.find(spell=>spell.id==='Arcane:burst'));
         burstParticles(player.position.clone().add(new THREE.Vector3(0,1,0)),0xb68aff,45,.12);
         toast('Aether Nova',`${count} nearby creature(s) struck.`);state.mastery[name]=(state.mastery[name]||0)+4;
       }ui();
     }
+    function cast(n){const id=state.equipped[n-1]||['Arcane Bolt','Mending Light','Aether Nova'][n-1];if(spellCatalog.some(spell=>spell.id===id))castSpell(id);else castLegacy(n)}
     document.getElementById('bolt').onclick=()=>cast(1);
     document.getElementById('heal').onclick=()=>cast(2);
     document.getElementById('burst').onclick=()=>cast(3);
@@ -443,9 +752,15 @@
     document.getElementById('melee').onclick=meleeAttack;
 
     const clock=new THREE.Clock();let elapsedWorld=0,discoveredShrine=false,discoveredVillage=false;
+    const leafObject=new THREE.Object3D();
+    const dayTop=new THREE.Color(0x397fb0),nightTop=new THREE.Color(0x101d3c),dayHorizon=new THREE.Color(0xf1dab1),nightHorizon=new THREE.Color(0x493b62);
     function animate(){
       requestAnimationFrame(animate);
       const dt=Math.min(clock.getDelta(),.04);elapsedWorld+=dt;
+      if(Math.floor(elapsedWorld/5)!==Math.floor((elapsedWorld-dt)/5)){
+        const activeEnemies=enemies.filter(enemy=>enemy.alive).length;
+        for(let i=0;i<Math.min(3,5-activeEnemies);i++){const angle=Math.random()*Math.PI*2,radius=13+Math.random()*8;spawnSlime(player.position.x+Math.cos(angle)*radius,player.position.z+Math.sin(angle)*radius,(state.kills+i)%3)}
+      }
       const ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
       const iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;
       const v=new THREE.Vector3(ix,0,iz);
@@ -453,11 +768,12 @@
       let speed=keys.shift||Math.hypot(joy.x,joy.y)>.78?12:8;
       if(player.userData.dodge>0){speed=18;player.userData.dodge-=dt}
       player.position.addScaledVector(v,speed*dt);
-      player.position.x=THREE.MathUtils.clamp(player.position.x,-105,105);
-      player.position.z=THREE.MathUtils.clamp(player.position.z,-105,105);
+      player.position.x=THREE.MathUtils.clamp(player.position.x,-165,165);
+      player.position.z=THREE.MathUtils.clamp(player.position.z,-165,165);
       player.position.y=terrainHeight(player.position.x,player.position.z);
       if(!discoveredShrine&&player.position.distanceTo(ruin.position)<9){discoveredShrine=true;toast('Aether Shrine discovered','An ancient landmark rests in the wilds.')}
       if(!discoveredVillage&&player.position.distanceTo(village.position)<15){discoveredVillage=true;toast('Settlement discovered','A distant village marks this valley.')}
+      for(const site of landmarkLocations)if(!site.found&&player.position.distanceTo(site.position)<11){site.found=true;toast(site.name,'A new place has been added to your map of the wilds.')}
       const moving=v.lengthSq()>.01;
       if(moving)player.rotation.y=Math.atan2(v.x,v.z);
 
@@ -475,6 +791,26 @@
       cape.rotation.x=.08+Math.sin(elapsedWorld*2.2)*.035+(moving?.08:0);
       circle.material.opacity=.55+Math.sin(elapsedWorld*3)*.18;
       riverMaterial.opacity=.72+Math.sin(elapsedWorld*1.25)*.045;
+      const waterPositions=riverGeometry.attributes.position;
+      for(let i=0;i<riverBaseY.length;i++)waterPositions.array[i*3+1]=riverBaseY[i]+Math.sin(waterPositions.array[i*3]*.28+elapsedWorld*2.2)*.045;
+      waterPositions.needsUpdate=true;
+      lake.position.y=lakeY+Math.sin(elapsedWorld*1.1)*.025;
+      waterfall.position.y=lakeY+1.62+Math.sin(elapsedWorld*3.1)*.06;waterfallMaterial.opacity=.72+Math.sin(elapsedWorld*2.4)*.08;
+      if(grassMat.userData.windUniform)grassMat.userData.windUniform.value=elapsedWorld;
+      clouds.forEach(cloud=>{cloud.position.x+=cloud.userData.speed*dt;if(cloud.position.x>205)cloud.position.x=-205});
+      leafData.forEach((leaf,i)=>{
+        const fall=(elapsedWorld*.72+leaf.phase)%14;
+        leafObject.position.set(leaf.x+Math.sin(elapsedWorld+leaf.drift)*1.5,16-fall,leaf.z+Math.cos(elapsedWorld*.7+leaf.drift)*1.1);
+        leafObject.rotation.set(elapsedWorld*.8+leaf.drift,0,Math.sin(elapsedWorld+leaf.drift)*.7);leafObject.scale.set(.8,1,.55);leafObject.updateMatrix();fallingLeaves.setMatrixAt(i,leafObject.matrix);
+      });
+      fallingLeaves.instanceMatrix.needsUpdate=true;
+
+      const dayPhase=elapsedWorld/180*Math.PI*2+Math.PI/3,daylight=.5+Math.sin(dayPhase)*.5;
+      skyUniforms.top.value.copy(nightTop).lerp(dayTop,daylight);
+      skyUniforms.bottom.value.copy(nightHorizon).lerp(dayHorizon,daylight);
+      sun.position.set(-28+Math.cos(dayPhase)*22,Math.max(-12,Math.sin(dayPhase)*54),24+Math.sin(dayPhase)*18);
+      sun.intensity=.22+2.65*daylight;ambientLight.intensity=.55+1.6*daylight;
+      scene.fog.color.copy(nightTop).lerp(dayHorizon,daylight);scene.fog.density=.0062-daylight*.002;
 
       // Smooth third-person follow with a slight shoulder offset
       const back=8.5,movingShoulder=moving?1:.35;
@@ -483,14 +819,25 @@
       camera.lookAt(player.position.x,player.position.y+1.25,player.position.z);
 
       for(const e of enemies)if(e.alive){
+        for(const [effect,duration] of Object.entries(e.effects||{})){
+          e.effects[effect]=Math.max(0,duration-dt);
+          if(e.effects[effect]===0)delete e.effects[effect];
+        }
+        e.statusClock+=dt;
+        if(e.statusClock>=1&&(e.effects.burning||e.effects.poison)){
+          e.statusClock=0;damageEnemy(e,e.effects.burning?4:3,'Status');if(!e.alive)continue;
+        }
         const d=e.g.position.distanceTo(player.position);
-        if(d<13){
+        if(d<13&&!(e.effects.freezing||e.effects.stun||e.effects.paralysis||e.effects.rooted)){
           const dir=player.position.clone().sub(e.g.position);dir.y=0;dir.normalize();
-          e.g.position.addScaledVector(dir,dt*(d>1.5?1.75:0));
+          if(e.effects.fear)dir.negate();
+          const slow=(e.effects.slow||e.effects.curse) ? .55 : 1;
+          e.g.position.addScaledVector(dir,dt*(d>1.5?1.75*slow:0));
           e.g.position.y=terrainHeight(e.g.position.x,e.g.position.z);
           e.g.rotation.y=Math.atan2(dir.x,dir.z);
-          if(d<1.65&&Math.random()<dt*.55){
-            state.hp=Math.max(0,state.hp-5);ui();
+          if(d<1.65&&Math.random()<dt*.55*(e.effects.blindness ? .35 : 1)){
+            const mitigation=state.buffs.ward>0?.35:1;
+            state.hp=Math.max(0,state.hp-5*mitigation*(treeBonus('Iron Resolve')?.94:1));ui();
             if(state.hp<=0){state.hp=state.maxHp;player.position.set(0,terrainHeight(0,0),0);toast('You were rescued','You awaken at the starting shrine.')}
           }
         }
@@ -505,13 +852,18 @@
         const p=particles[i];p.life-=dt;p.m.position.addScaledVector(p.v,dt);p.v.y-=5*dt;p.m.material.opacity=Math.max(0,p.life);
         if(p.life<=0){scene.remove(p.m);p.m.geometry.dispose();p.m.material.dispose();particles.splice(i,1)}
       }
-      state.mp=Math.min(state.maxMp,state.mp+dt*4);
+      state.buffs.ward=Math.max(0,state.buffs.ward-dt);
+      if(player.userData.regeneration>0){state.hp=Math.min(state.maxHp,state.hp+dt*2);player.userData.regeneration=Math.max(0,player.userData.regeneration-dt)}
+      if(state.buffs.transformation>0){state.buffs.transformation=Math.max(0,state.buffs.transformation-dt);if(state.buffs.transformation===0){player.scale.setScalar(1);circle.material.color.setHex(0x7eeaff)}}
+      const passiveBonus=state.affinities.length ? .35 : 0;
+      state.mp=Math.min(state.maxMp,state.mp+dt*(4+passiveBonus));
+      if(Math.floor(elapsedWorld/5)!==Math.floor((elapsedWorld-dt)/5))saveProgress();
       if(Math.floor(elapsedWorld*2)!==Math.floor((elapsedWorld-dt)*2))ui();
       document.getElementById('coords').textContent=`X: ${player.position.x.toFixed(0)} · Z: ${player.position.z.toFixed(0)}`;
       renderer.render(scene,camera);
     }
     animate();
-    addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+    addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.2:1.6))});
     ui();toast('Welcome, adventurer','Explore the forest and test your first spells.');
   </script>
 </body>
